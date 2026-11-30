@@ -8,9 +8,9 @@
 <style>
 :root{
  --navy:#171d35;--navy2:#242c4a;--cream:#fff8ed;--paper:#fffdf8;
- --gold:#c49a60;--gold2:#ead2a9;--ink:#343044;--muted:#827b7b;
- --line:#eadfce;--green:#638b65;--red:#c86d65;--earth:#b78a4d;
- --silver:#8996b2;--blue:#648ebc;
+ --gold:#c49a60;--gold2:#ead2a9;--ink:#343044;--muted:#7c7477;
+ --line:#eadfce;--green:#5f8d65;--red:#c96a62;--earth:#b6884b;
+ --silver:#7f8fb0;--blue:#5b89ba;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -24,10 +24,11 @@ button{cursor:pointer}
 .brand small{display:block;font:10px sans-serif;letter-spacing:2px;color:#cdbb9c;margin-top:3px}
 .nav{display:flex;align-items:center;gap:26px;font-size:13px;color:#eee3d1}
 .nav a:hover{color:#f2c98b}
-.nav-cta,.btn{border:0;border-radius:999px;background:linear-gradient(135deg,#e7c58e,#bd9256);color:#29263a;padding:13px 22px;font-weight:800;box-shadow:0 5px 16px #9e78452a}
+.nav-cta,.btn{border:0;border-radius:999px;background:linear-gradient(135deg,#e7c58e,#bd9256);color:#29263a;padding:13px 22px;font-weight:800;box-shadow:0 5px 16px #9e78452a;transition:.2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.03)}
 .nav-cta{padding:10px 18px;font-size:12px}
 .hero{background:radial-gradient(circle at 78% 42%,#49516e 0,#29314f 28%,#171d35 70%);color:#fff3df;overflow:hidden;position:relative}
-.hero:before,.hero:after{content:"✦　·　✧　　✦　·　✧";position:absolute;color:#d9bb86;opacity:.45;letter-spacing:18px;pointer-events:none}
+.hero:before,.hero:after{content:"✦ · ✧  ✦ · ✧";position:absolute;color:#d9bb86;opacity:.45;letter-spacing:18px;pointer-events:none}
 .hero:before{top:30px;left:5%;font-size:20px}.hero:after{right:5%;bottom:24px;font-size:16px}
 .hero-inner{max-width:1180px;margin:auto;min-height:510px;padding:76px 30px 65px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:25px}
 .eyebrow{font-size:11px;letter-spacing:3px;color:#dfbd83;font-weight:700}
@@ -46,8 +47,9 @@ button{cursor:pointer}
 h2{font-family:serif;font-size:32px;color:var(--navy);margin:10px 0}
 .section-head p{font-size:14px;color:var(--muted);line-height:1.8}
 .elements{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
-.element{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px 13px 18px;text-align:center;box-shadow:0 10px 28px #54432b0b;transition:.2s}
+.element{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:20px 13px 18px;text-align:center;box-shadow:0 10px 28px #54432b0b;transition:.2s;position:relative}
 .element:hover{transform:translateY(-5px);box-shadow:0 14px 30px #54432b18}
+.char-badge{display:inline-block;font-size:10px;font-weight:800;padding:3px 9px;border-radius:99px;background:#fff;border:1px solid #e7dac6;color:#7a6347;margin-bottom:8px}
 .avatar{width:112px;height:112px;margin:0 auto 12px;border-radius:42% 58% 48% 52%;display:grid;place-items:center;font-size:64px;position:relative;border:3px solid #fff;box-shadow:0 5px 16px #00000012}
 .avatar:after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff8;top:12px;right:12px}
 .wood .avatar{background:radial-gradient(circle,#eff7df,#b6d4a5)}
@@ -57,10 +59,10 @@ h2{font-family:serif;font-size:32px;color:var(--navy);margin:10px 0}
 .water .avatar{background:radial-gradient(circle,#e7f5ff,#9dc4e8)}
 .element h3{margin:5px 0;color:var(--navy);font-family:serif;font-size:20px}
 .element .tag{font-size:11px;color:#a17c4f;font-weight:800}
-.element p{font-size:12px;line-height:1.7;color:var(--muted);min-height:40px}
-.pill{display:inline-block;padding:6px 11px;border-radius:99px;background:#f5eee2;color:#8a704d;font-size:11px}
+.element p{font-size:12px;line-height:1.7;color:var(--muted);min-height:40px;margin:8px 0 10px}
+.pill{display:inline-block;padding:6px 11px;border-radius:99px;background:#f5eee2;color:#8a704d;font-size:11px;font-weight:600}
 .split{background:#f1e8d9;border-top:1px solid #e7dac5;border-bottom:1px solid #e7dac5}
-.split-inner{max-width:1180px;margin:auto;padding:70px 26px;display:grid;grid-template-columns:1fr .9fr;gap:24px;align-items:start}
+.split-inner{max-width:1180px;margin:auto;padding:70px 26px;display:grid;grid-template-columns:1fr .92fr;gap:24px;align-items:start}
 .panel{background:#fffdf8;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 12px 30px #58462d0b}
 .panel h2{font-size:27px;margin-top:5px}
 .panel-desc{font-size:13px;color:var(--muted);line-height:1.8}
@@ -69,20 +71,24 @@ h2{font-family:serif;font-size:32px;color:var(--navy);margin:10px 0}
 .field input,.field select{width:100%;padding:13px 14px;border:1px solid #e4d9c9;border-radius:11px;background:white;color:#453d47;outline:none}
 .field input:focus,.field select:focus{border-color:#c49a60;box-shadow:0 0 0 3px #c49a6020}
 .radio-row{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
-.radio-row label{display:flex;align-items:center;gap:6px;font-weight:500}
-.hint{font-size:11px;color:#9a8f83;line-height:1.7}
+.radio-row label{display:flex;align-items:center;gap:6px;font-weight:500;cursor:pointer}
+.hint{font-size:11px;color:#8e8276;line-height:1.7}
+.notice-banner{background:#fff5e3;border:1px solid #e7cfa7;color:#78572b;border-radius:12px;padding:10px 13px;font-size:12px;line-height:1.6;margin-top:8px;display:none}
 .wide{width:100%;margin-top:10px}
-.result-panel{display:none;margin-top:20px;border:1px solid #e6d8c1;background:#fffaf0;border-radius:20px;padding:22px}
-.result-top{display:flex;align-items:center;gap:18px}
-.result-avatar{width:112px;height:112px;border-radius:35px;display:grid;place-items:center;font-size:66px;background:linear-gradient(145deg,#edf5df,#c5dfb4)}
-.result-panel h3{font-family:serif;font-size:24px;margin:0 0 7px;color:var(--navy)}
-.result-panel p{font-size:13px;line-height:1.8;color:#706876}
+.result-panel{display:none;margin-top:22px;border:1px solid #e3d1b2;background:linear-gradient(180deg,#fffdf8 0%,#fff7e8 100%);border-radius:22px;padding:24px;box-shadow:0 10px 24px #7b5d3512}
+.result-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.result-avatar{width:116px;height:116px;border-radius:38% 62% 45% 55%;display:grid;place-items:center;font-size:66px;background:linear-gradient(145deg,#eff7df,#b6d4a5);border:3px solid #fff;box-shadow:0 8px 20px #00000014;flex-shrink:0}
+.result-panel h3{font-family:serif;font-size:24px;margin:4px 0 6px;color:var(--navy)}
+.result-quote{font-family:serif;font-style:italic;color:#7c5b34;background:#fff;border-left:3px solid var(--gold);padding:10px 14px;border-radius:0 10px 10px 0;font-size:13px;margin:14px 0}
+.result-panel p{font-size:13px;line-height:1.85;color:#5f5766;margin:10px 0}
 .result-chips{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
-.result-chips span{background:#f0e7d7;border-radius:99px;padding:7px 10px;font-size:11px}
+.result-chips span{background:#f0e5d1;color:#5c482e;border-radius:99px;padding:7px 11px;font-size:11px;font-weight:700}
 .report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
 .report-item{padding:13px;background:#fff;border:1px solid #eee3d3;border-radius:13px}
-.report-item b{display:block;font-size:12px;margin-bottom:5px;color:#574b45}
-.report-item span{font-size:11px;line-height:1.6;color:#817873}
+.report-item b{display:block;font-size:12px;margin-bottom:5px;color:#4a3f3a}
+.report-item span{font-size:11px;line-height:1.65;color:#766e6a}
+.char-showcase{background:linear-gradient(145deg,#eff6e5,#d7e8c8);border-radius:20px;padding:24px;text-align:center;margin:22px 0;border:1px solid #c6ddb4}
+.char-showcase-badge{display:inline-block;background:#ffffffcc;color:#355e40;font-size:11px;font-weight:800;padding:4px 12px;border-radius:99px;margin-bottom:10px}
 .pricing{background:var(--navy);color:#fff1da}
 .pricing .section-head h2{color:#fff1da}
 .pricing .section-head p{color:#d2c7b8}
@@ -118,7 +124,7 @@ footer b{font-family:serif;font-size:20px;color:#efd5a7}
 <body>
 <header class="topbar">
  <a class="brand" href="#home"><span class="brand-mark">✿</span><span>사주캐릭터<small>SAJU CHARACTER</small></span></a>
- <nav class="nav"><a href="#home">홈</a><a href="#characters">캐릭터 도감</a><a href="#analysis">사주 분석</a><a href="#premium">프리미엄</a></nav>
+ <nav class="nav"><a href="#home">홈</a><a href="#characters">캐릭터 도감</a><a href="#analysis">일주 분석</a><a href="#premium">프리미엄</a></nav>
  <a class="nav-cta" href="#analysis">내 캐릭터 찾기 ✦</a>
 </header>
 
@@ -128,7 +134,7 @@ footer b{font-family:serif;font-size:20px;color:#efd5a7}
   <div>
    <div class="eyebrow">MY SAJU, MY CHARACTER</div>
    <h1>사주가 만드는<br>나만의 작은 우주</h1>
-   <p>태어난 순간에 담긴 다섯 가지 기운을 읽고,<br>나를 닮은 특별한 캐릭터와 운명의 이야기를 만나보세요.</p>
+   <p>태어난 날의 기운(일주·일간)을 읽고,<br>나를 닮은 오행 캐릭터와 성격 이야기를 만나보세요.</p>
    <div class="hero-actions"><a class="btn" href="#analysis">나의 사주 캐릭터 찾기 →</a><a class="btn-outline" href="#characters">오행 친구들 만나기</a></div>
   </div>
   <div class="hero-art"><div class="moon"></div><div class="hero-mascot">👸🏻</div><div class="hero-cat">🐈</div><div class="hero-note">오늘도 당신의<br>운명을 응원해요 ✧</div></div>
@@ -136,62 +142,115 @@ footer b{font-family:serif;font-size:20px;color:#efd5a7}
 </section>
 
 <section class="section" id="characters">
- <div class="section-head"><div class="kicker">FIVE ELEMENTS FRIENDS</div><h2>오행 캐릭터 도감</h2><p>다섯 가지 기운이 저마다 다른 매력으로 찾아왔어요.<br>나의 중심이 되는 기운을 만나보세요.</p></div>
+ <div class="section-head"><div class="kicker">FIVE ELEMENTS FRIENDS</div><h2>오행 캐릭터 도감</h2><p>다섯 가지 기운이 저마다 다른 캐릭터로 찾아왔어요.<br>나의 일간과 일지가 어우러져 나만의 개성을 만듭니다.</p></div>
  <div class="elements">
-  <article class="element wood"><div class="avatar">🌿</div><div class="tag">WOOD · 木</div><h3>새싹이</h3><p>새로운 가능성을 향해<br>곧게 자라나는 성장의 친구</p><span class="pill">성장 · 추진력 · 개척</span></article>
-  <article class="element fire"><div class="avatar">🧚🏻‍♀️</div><div class="tag">FIRE · 火</div><h3>반짝이</h3><p>따뜻한 마음과 열정으로<br>주변을 환하게 비추는 친구</p><span class="pill">열정 · 표현 · 활력</span></article>
-  <article class="element earth"><div class="avatar">🐻</div><div class="tag">EARTH · 土</div><h3>몽실이</h3><p>포근한 품으로 모두를<br>든든하게 지켜주는 친구</p><span class="pill">안정 · 신뢰 · 포용</span></article>
-  <article class="element metal"><div class="avatar">🦢</div><div class="tag">METAL · 金</div><h3>루미</h3><p>맑은 기준과 섬세함으로<br>반짝이는 길을 찾는 친구</p><span class="pill">원칙 · 결단 · 정교함</span></article>
-  <article class="element water"><div class="avatar">🧜🏻‍♀️</div><div class="tag">WATER · 水</div><h3>물결이</h3><p>깊은 지혜와 유연함으로<br>세상의 흐름을 읽는 친구</p><span class="pill">지혜 · 유연 · 통찰</span></article>
+  <article class="element wood">
+   <span class="char-badge">#새싹개척가</span>
+   <div class="avatar">🌿</div>
+   <div class="tag">WOOD · 木</div>
+   <h3>새싹이</h3>
+   <p>새로운 가능성을 향해<br>곧게 자라나는 성장의 친구</p>
+   <span class="pill">성장 · 추진력 · 개척</span>
+  </article>
+  <article class="element fire">
+   <span class="char-badge">#빛나는표현가</span>
+   <div class="avatar">🧚🏻‍♀️</div>
+   <div class="tag">FIRE · 火</div>
+   <h3>반짝이</h3>
+   <p>따뜻한 마음과 열정으로<br>주변을 환하게 비추는 친구</p>
+   <span class="pill">열정 · 표현 · 활력</span>
+  </article>
+  <article class="element earth">
+   <span class="char-badge">#포근한중심축</span>
+   <div class="avatar">🐻</div>
+   <div class="tag">EARTH · 土</div>
+   <h3>몽실이</h3>
+   <p>포근한 품으로 모두를<br>든든하게 지켜주는 친구</p>
+   <span class="pill">안정 · 신뢰 · 포용</span>
+  </article>
+  <article class="element metal">
+   <span class="char-badge">#명쾌한결단가</span>
+   <div class="avatar">🦢</div>
+   <div class="tag">METAL · 金</div>
+   <h3>루미</h3>
+   <p>맑은 기준과 섬세함으로<br>반짝이는 길을 찾는 친구</p>
+   <span class="pill">원칙 · 결단 · 정교함</span>
+  </article>
+  <article class="element water">
+   <span class="char-badge">#깊은통찰가</span>
+   <div class="avatar">🧜🏻‍♀️</div>
+   <div class="tag">WATER · 水</div>
+   <h3>물결이</h3>
+   <p>깊은 지혜와 유연함으로<br>세상의 흐름을 읽는 친구</p>
+   <span class="pill">지혜 · 유연 · 통찰</span>
+  </article>
  </div>
 </section>
 
 <div class="split" id="analysis">
  <div class="split-inner">
   <section class="panel">
-   <div class="kicker">MY BIRTH INFORMATION</div><h2>나의 사주 캐릭터 찾기</h2>
-   <p class="panel-desc">태어난 날짜와 시간을 입력해 주세요. 실제 서비스에서는 절기·음력·윤달·시간 보정을 반영한 만세력 계산이 필요합니다.</p>
+   <div class="kicker">DAY PILLAR &amp; CHARACTER</div><h2>나의 일주 · 사주 캐릭터 찾기</h2>
+   <p class="panel-desc">생년월일을 입력하면 **일주(60갑자)**와 **일간**을 계산해 기본 오행 캐릭터와 일지 조합 성향을 보여드려요.</p>
    <form id="sajuForm">
     <div class="field"><label for="name">이름 또는 닉네임 (선택)</label><input id="name" placeholder="예: 햇살이"></div>
     <div class="field"><label for="birth">생년월일</label><input id="birth" type="date" required></div>
-    <div class="field"><label>날짜 기준</label><div class="radio-row"><label><input type="radio" name="calendar" value="solar" checked> 양력</label><label><input type="radio" name="calendar" value="lunar"> 음력</label></div></div>
+    <div class="field">
+     <label>날짜 기준</label>
+     <div class="radio-row">
+      <label><input type="radio" name="calendar" value="solar" checked> 양력 (일주 계산 지원)</label>
+      <label><input type="radio" name="calendar" value="lunar"> 음력 (안내 표시)</label>
+     </div>
+     <div class="notice-banner" id="lunarNotice">현재 브라우저 내장 계산기는 <strong>양력 기준 일주</strong>를 정확히 산출합니다. 음력 생일은 양력 환산일 기준으로 입력해 주세요.</div>
+    </div>
     <div class="field"><label>성별</label><div class="radio-row"><label><input type="radio" name="gender" value="여성" checked> 여성</label><label><input type="radio" name="gender" value="남성"> 남성</label><label><input type="radio" name="gender" value="선택 안 함"> 선택 안 함</label></div></div>
     <div class="field"><label for="time">태어난 시간</label><select id="time"><option value="">시간 선택</option><option value="子">자시 (23:00~00:59)</option><option value="丑">축시 (01:00~02:59)</option><option value="寅">인시 (03:00~04:59)</option><option value="卯">묘시 (05:00~06:59)</option><option value="辰">진시 (07:00~08:59)</option><option value="巳">사시 (09:00~10:59)</option><option value="午">오시 (11:00~12:59)</option><option value="未">미시 (13:00~14:59)</option><option value="申">신시 (15:00~16:59)</option><option value="酉">유시 (17:00~18:59)</option><option value="戌">술시 (19:00~20:59)</option><option value="亥">해시 (21:00~22:59)</option></select></div>
     <div class="field"><label class="radio-row"><input id="unknown" type="checkbox"> 태어난 시간을 모릅니다.</label></div>
-    <p class="hint">※ 출생정보는 이 시제품 화면에서만 사용하며 서버로 전송되지 않습니다. 정식 서비스 오픈 전 개인정보 처리 및 보안 설계가 필요합니다.</p>
-    <button class="btn wide" type="submit">✦ 나의 캐릭터 만나기</button>
+    <p class="hint">※ 출생정보는 이 화면에서만 계산되며 서버로 전송되지 않습니다. (양력 기준 일주 산출식 적용)</p>
+    <button class="btn wide" type="submit">✦ 나의 일주 캐릭터 만나기</button>
    </form>
    <div class="result-panel" id="result" aria-live="polite">
-    <div class="result-top"><div class="result-avatar" id="resultFace">🌿</div><div><div class="kicker">YOUR DAY MASTER</div><h3 id="resultTitle">갑목(甲木) · 새싹이</h3><div class="pill" id="resultPill">갑진일주 예시</div></div></div>
+    <div class="result-top">
+     <div class="result-avatar" id="resultFace">🌿</div>
+     <div>
+      <div class="kicker" id="resultKicker">YOUR DAY PILLAR CHARACTER</div>
+      <h3 id="resultTitle">갑진일주 · 새싹이</h3>
+      <div class="pill" id="resultPill">일간: 갑목(甲木) · 일지: 진토(辰土)</div>
+     </div>
+    </div>
+    <div class="result-quote" id="resultQuote">“단단한 땅 위에서 하늘을 향해 곧게 뻗어가는 나만의 성장 서사”</div>
     <p id="resultText"></p>
     <div class="result-chips" id="resultChips"></div>
     <div class="report-grid">
-     <div class="report-item"><b>타고난 기질</b><span>일간과 오행의 상호작용을 분석합니다.</span></div>
-     <div class="report-item"><b>오행의 균형</b><span>목·화·토·금·수의 분포를 확인합니다.</span></div>
-     <div class="report-item"><b>십성과 관계</b><span>비겁·식상·재성·관성·인성을 살펴봅니다.</span></div>
-     <div class="report-item"><b>대운과 세운</b><span>대운·세운은 별도의 정밀 계산이 필요합니다.</span></div>
+     <div class="report-item"><b>일간 캐릭터 성향</b><span id="detailStem"></span></div>
+     <div class="report-item"><b>일지(배우자·내면 자리) 기운</b><span id="detailBranch"></span></div>
+     <div class="report-item"><b>일주 시너지 포인트</b><span id="detailSynergy"></span></div>
+     <div class="report-item"><b>캐릭터 스타일 팁</b><span id="detailStyle"></span></div>
     </div>
    </div>
   </section>
 
   <aside class="panel">
-   <div class="kicker">HOW YOUR CHARACTER IS MADE</div><h2>캐릭터는 어떻게 정해질까요?</h2>
-   <p class="panel-desc">사주의 중심인 일간을 기본 캐릭터로 삼고, 오행 분포와 십성·강약을 반영해 의상과 소품, 배경을 확장하는 방식입니다.</p>
-   <div style="background:linear-gradient(145deg,#eff6e5,#d7e8c8);border-radius:20px;padding:24px;text-align:center;margin:22px 0">
-    <div style="font-size:92px">🌿</div><div style="font-family:serif;font-size:25px;font-weight:800;color:#315b3d">갑목(甲木) · 새싹이</div><p style="font-size:13px;line-height:1.8;color:#56745a">하늘을 향해 곧게 자라는 큰 나무의 기운.<br>성장과 개척, 바른 방향성을 상징해요.</p>
+   <div class="kicker">HOW YOUR CHARACTER IS MADE</div><h2>일주(日柱)로 캐릭터가 완성되는 법</h2>
+   <p class="panel-desc">사주에서 **일간(日干)**은 '나 자신'의 핵심 기운이고, **일지(日支)**는 내가 발 딛고 선 내면의 무대입니다. 두 기운이 만나 캐릭터의 성격과 분위기가 살아납니다.</p>
+   <div class="char-showcase">
+    <div class="char-showcase-badge">CHARACTER FORMULA</div>
+    <div style="font-size:74px;line-height:1.1">🌿 + 🐉</div>
+    <div style="font-family:serif;font-size:23px;font-weight:800;color:#2f593c;margin-top:8px">갑진일주 · 봄날의 큰 나무 캐릭터</div>
+    <p style="font-size:13px;line-height:1.8;color:#4f6d55;margin:8px 0 0">일간 <strong>갑목(木)</strong>의 개척심과 일지 <strong>진토(土)</strong>의 듬직한 저력이 만나<br>현실 감각과 성장 에너지를 함께 품은 캐릭터로 해석됩니다.</p>
    </div>
-   <h3 style="font-family:serif;color:var(--navy)">일간과 오행은 달라요</h3>
-   <p class="panel-desc">예를 들어 갑목 일간이라도 사주 안에 토가 많을 수 있어요. 이때 기본 캐릭터는 목이지만, 토의 기운은 캐릭터의 성향이나 장식에 반영할 수 있습니다. 용신은 단순히 부족한 오행으로 정하지 않습니다.</p>
-   <div class="pill">정식 만세력 엔진 연결 예정</div>
+   <h3 style="font-family:serif;color:var(--navy)">왜 일주 분석이 중요할까요?</h3>
+   <p class="panel-desc">같은 목(木) 기운이라도 갑목·을목의 결이 다르고, 발밑의 일지가 무엇이냐에 따라 현실에서 움직이는 방식이 달라집니다. 연주·월주·시주까지 더하면 더 입체적인 명식이 됩니다.</p>
+   <div class="pill">양력 60갑자 일주 계산기 적용 중</div>
   </aside>
  </div>
 </div>
 
 <section class="pricing section" id="premium">
- <div class="section-head"><div class="kicker">PREMIUM SAJU REPORT</div><h2>나를 더 깊이 알아가는 시간</h2><p>기본 정보는 무료로, 더 깊은 해석은 프리미엄 리포트로 준비하고 있어요.</p></div>
+ <div class="section-head"><div class="kicker">PREMIUM SAJU REPORT</div><h2>나를 더 깊이 알아가는 시간</h2><p>기본 일주 캐릭터는 무료로, 더 깊은 해석은 프리미엄 리포트로 준비하고 있어요.</p></div>
  <div class="price-grid">
-  <article class="price-card"><div class="label">FREE · 무료</div><h3>첫 만남 리포트</h3><div class="price">무료</div><ul><li>나의 일간과 기본 캐릭터</li><li>오행 기초 안내</li><li>기본 성향 키워드</li></ul><button type="button" onclick="document.querySelector('#analysis').scrollIntoView({behavior:'smooth'})">무료로 시작하기</button></article>
-  <article class="price-card featured"><div class="label">BEST · 추천</div><h3>나의 사주 깊이보기</h3><div class="price">9,900원</div><ul><li>사주 원국 및 십성 해석</li><li>오행 균형과 신강·신약</li><li>성격·직업·재물·관계 분석</li><li>나만의 캐릭터 상세 카드</li></ul><button type="button" onclick="paymentNotice()">프리미엄 준비 중</button></article>
+  <article class="price-card"><div class="label">FREE · 무료</div><h3>첫 만남 리포트</h3><div class="price">무료</div><ul><li>나의 일주(60갑자) 및 일간 캐릭터</li><li>일지 조합 기초 해석</li><li>캐릭터 키워드 &amp; 무드</li></ul><button type="button" onclick="document.querySelector('#analysis').scrollIntoView({behavior:'smooth'})">무료로 시작하기</button></article>
+  <article class="price-card featured"><div class="label">BEST · 추천</div><h3>나의 사주 깊이보기</h3><div class="price">9,900원</div><ul><li>사주 원국(연·월·일·시주) 및 십성 해석</li><li>오행 균형과 신강·신약</li><li>성격·직업·재물·관계 분석</li><li>나만의 캐릭터 상세 카드</li></ul><button type="button" onclick="paymentNotice()">프리미엄 준비 중</button></article>
   <article class="price-card"><div class="label">YEARLY · 연간</div><h3>한 해의 운세 리포트</h3><div class="price">14,900원</div><ul><li>연간 세운 흐름</li><li>월별 운세 가이드</li><li>일·관계·재물 주제별 해석</li><li>개인 맞춤 PDF 리포트</li></ul><button type="button" onclick="paymentNotice()">프리미엄 준비 중</button></article>
  </div>
  <p class="payment-note">표시된 금액은 출시 전 가격 예시입니다. 현재 결제 기능은 연결되어 있지 않으며 실제 결제나 주문은 발생하지 않습니다.<br>정식 판매 전 상품·환불 정책과 결제대행사 연동이 필요합니다.</p>
@@ -200,8 +259,8 @@ footer b{font-family:serif;font-size:20px;color:#efd5a7}
 <section class="section">
  <div class="section-head"><div class="kicker">FAQ</div><h2>자주 묻는 질문</h2></div>
  <div class="faq">
-  <details><summary>일간과 오행 캐릭터는 같은 뜻인가요?</summary><p>일간은 태어난 날의 천간으로 나를 대표하는 기운입니다. 오행 캐릭터는 이 일간의 오행을 기본으로 정할 수 있지만, 전체 오행 분포와 다른 요소도 별도로 해석해야 합니다.</p></details>
-  <details><summary>목 기운이 강하면 무조건 목 캐릭터인가요?</summary><p>캐릭터를 일간 기준으로 정하는 설계라면 목 일간은 목 캐릭터가 기본입니다. 목의 강약이나 용신은 별도 분석 항목입니다.</p></details>
+  <details><summary>일주(日柱)와 일간(日干)은 어떻게 다른가요?</summary><p>일주는 태어난 날의 천간과 지지를 합친 60갑자(예: 갑진일주)를 뜻하고, 일간은 그중 앞글자인 천간(예: 갑목)으로 나를 대표하는 핵심 기운입니다.</p></details>
+  <details><summary>음력 생일도 바로 계산되나요?</summary><p>현재 계산기는 양력 날짜 기준으로 일주를 정확히 산출합니다. 음력 생일인 경우 양력 환산일로 입력하시면 일주를 확인할 수 있습니다.</p></details>
   <details><summary>지금 결제하면 리포트를 받을 수 있나요?</summary><p>아직 결제 기능과 실제 리포트 생성 기능은 개발 중입니다. 이 화면의 가격은 출시 전 예시입니다.</p></details>
  </div>
 </section>
@@ -209,52 +268,131 @@ footer b{font-family:serif;font-size:20px;color:#efd5a7}
 <footer><b>✿ 사주캐릭터</b><br>SAJU CHARACTER · 나를 닮은 오행 캐릭터를 만나는 곳<br>본 서비스는 전통 명리학을 바탕으로 한 자기 이해용 참고 콘텐츠이며 중요한 의사결정을 대신하지 않습니다.</footer>
 
 <script>
-const unknown=document.getElementById('unknown');
-const timeSelect=document.getElementById('time');
-unknown.addEventListener('change',()=>{timeSelect.disabled=unknown.checked;if(unknown.checked)timeSelect.value='';});
-
-const demoProfile={
-  // 사용자가 이전에 제공한 사주 기준의 시연 프로필.
-  // 실제 서비스에서는 이 예외값이 아니라 만세력 엔진의 일주 계산 결과를 사용해야 합니다.
-  date:'1985-03-06', calendar:'solar', dayMaster:'甲', dayPillar:'甲辰'
-};
-const dayMasters={
- '甲':{element:'목',face:'🌿',name:'새싹이',title:'갑목(甲木)',desc:'큰 나무처럼 곧게 성장하는 갑목의 기운을 상징해요. 성장과 개척, 바른 방향성을 기본 키워드로 삼습니다.',color:'#638b65'},
- '乙':{element:'목',face:'🌸',name:'새싹이',title:'을목(乙木)',desc:'풀과 꽃처럼 유연하게 뻗어가는 을목의 기운을 상징해요. 섬세함과 적응력, 관계의 감각을 표현합니다.',color:'#638b65'},
- '丙':{element:'화',face:'☀️',name:'반짝이',title:'병화(丙火)',desc:'태양처럼 넓게 비추는 병화의 기운을 상징해요. 밝음과 표현, 넉넉한 에너지를 표현합니다.',color:'#c86d65'},
- '丁':{element:'화',face:'🧚🏻‍♀️',name:'반짝이',title:'정화(丁火)',desc:'등불처럼 섬세하게 빛나는 정화의 기운을 상징해요. 집중력과 따뜻함, 세밀한 표현을 나타냅니다.',color:'#c86d65'},
- '戊':{element:'토',face:'🐻',name:'몽실이',title:'무토(戊土)',desc:'큰 산처럼 든든한 무토의 기운을 상징해요. 안정감과 책임감, 중심을 잡는 힘을 표현합니다.',color:'#b78a4d'},
- '己':{element:'토',face:'🐻',name:'몽실이',title:'기토(己土)',desc:'기름진 밭처럼 살뜰한 기토의 기운을 상징해요. 돌봄과 실용성, 세심한 관리의 감각을 표현합니다.',color:'#b78a4d'},
- '庚':{element:'금',face:'🦢',name:'루미',title:'경금(庚金)',desc:'단단한 쇠처럼 분명한 경금의 기운을 상징해요. 결단과 원칙, 추진력을 표현합니다.',color:'#8996b2'},
- '辛':{element:'금',face:'🦢',name:'루미',title:'신금(辛金)',desc:'보석처럼 정교한 신금의 기운을 상징해요. 섬세함과 기준, 완성도를 추구하는 감각을 표현합니다.',color:'#8996b2'},
- '壬':{element:'수',face:'🧜🏻‍♀️',name:'물결이',title:'임수(壬水)',desc:'큰 바다처럼 넓게 흐르는 임수의 기운을 상징해요. 포용력과 통찰, 흐름을 읽는 감각을 표현합니다.',color:'#648ebc'},
- '癸':{element:'수',face:'🧜🏻‍♀️',name:'물결이',title:'계수(癸水)',desc:'이슬과 빗물처럼 섬세한 계수의 기운을 상징해요. 관찰력과 직관, 세밀한 감수성을 표현합니다.',color:'#648ebc'}
-};
-document.getElementById('sajuForm').addEventListener('submit',e=>{
- e.preventDefault();
- const date=document.getElementById('birth').value;
- const calendar=document.querySelector('input[name="calendar"]:checked').value;
- const result=document.getElementById('result');
- const name=document.getElementById('name').value.trim()||'나의';
- if(date===demoProfile.date && calendar===demoProfile.calendar){
-   const c=dayMasters[demoProfile.dayMaster];
-   document.getElementById('resultFace').textContent=c.face;
-   document.getElementById('resultFace').style.background='linear-gradient(145deg,#eff7df,#b6d4a5)';
-   document.getElementById('resultTitle').textContent=name+'의 '+c.title+' · '+c.name;
-   document.getElementById('resultPill').textContent='시연 기준: '+demoProfile.dayPillar+'일주';
-   document.getElementById('resultText').textContent=c.desc+' 이 결과는 사용자가 이전에 제공한 사주 정보에 기반한 시연 예시입니다.';
-   document.getElementById('resultChips').innerHTML='<span>일간: 갑목(甲木)</span><span>일주: 갑진(甲辰)</span><span>기본 캐릭터: 목(木)</span>';
- } else {
-   document.getElementById('resultFace').textContent='🔮';
-   document.getElementById('resultTitle').textContent='정밀 만세력 계산이 필요해요';
-   document.getElementById('resultPill').textContent='계산 엔진 연결 전';
-   document.getElementById('resultText').textContent='이 날짜의 일간을 정확히 확인하려면 양력·음력 변환, 절기 기준, 일주 계산을 수행하는 만세력 엔진이 필요합니다. 현재는 임의의 캐릭터를 배정하지 않습니다.';
-   document.getElementById('resultChips').innerHTML='<span>가짜 결과를 만들지 않아요</span><span>정식 계산 기능 개발 예정</span>';
- }
- result.style.display='block';
- result.scrollIntoView({behavior:'smooth',block:'center'});
+const unknown = document.getElementById('unknown');
+const timeSelect = document.getElementById('time');
+unknown.addEventListener('change', () => {
+  timeSelect.disabled = unknown.checked;
+  if (unknown.checked) timeSelect.value = '';
 });
-function paymentNotice(){alert('프리미엄 상품은 현재 가격과 구성만 미리보기로 제공하고 있어요. 실제 결제 기능은 아직 연결되지 않았습니다.');}
+
+const calendarRadios = document.querySelectorAll('input[name="calendar"]');
+const lunarNotice = document.getElementById('lunarNotice');
+calendarRadios.forEach(radio => {
+  radio.addEventListener('change', () => {
+    const isLunar = document.querySelector('input[name="calendar"]:checked').value === 'lunar';
+    lunarNotice.style.display = isLunar ? 'block' : 'none';
+  });
+});
+
+const STEMS = [
+  { hanja:'甲', ko:'갑', elem:'목', elemHanja:'木', yinYang:'양', face:'🌿', charName:'새싹이', title:'갑목(甲木)', bg:'linear-gradient(145deg,#eff7df,#b6d4a5)', quote:'“거침없이 뻗어가는 봄날의 큰 나무처럼, 나만의 길을 개척하는 캐릭터”', trait:'곧고 당당한 추진력과 개척심이 돋보이며, 스스로 방향을 정할 때 가장 빛나는 기운입니다.', style:'초록·우드톤 포인트, 자연광이 드는 공간, 성장을 돕는 노트나 식물 소품' },
+  { hanja:'乙', ko:'을', elem:'목', elemHanja:'木', yinYang:'음', face:'🌸', charName:'새싹이', title:'을목(乙木)', bg:'linear-gradient(145deg,#f5f9e6,#c9dfb6)', quote:'“바람에 흔들려도 부러지지 않는 유연함, 섬세하게 피어나는 캐릭터”', trait:'상황에 스며드는 부드러운 적응력과 공감 능력이 뛰어나며, 관계 속에서 조율을 잘하는 기운입니다.', style:'연두·파스텔 톤, 꽃·화분 소품, 부드러운 니트나 곡선형 오브제' },
+  { hanja:'丙', ko:'병', elem:'화', elemHanja:'火', yinYang:'양', face:'☀️', charName:'반짝이', title:'병화(丙火)', bg:'linear-gradient(145deg,#fff1df,#f5ad84)', quote:'“한낮의 태양처럼 환하고 따뜻한 에너지로 주변을 밝히는 캐릭터”', trait:'숨김없는 밝음과 표현력, 넉넉한 스케일이 매력적이며 사람들에게 활기를 전하는 기운입니다.', style:'코랄·선셋 오렌지 포인트, 따뜻한 조명, 시선을 끄는 밝은 액세서리' },
+  { hanja:'丁', ko:'정', elem:'화', elemHanja:'火', yinYang:'음', face:'🧚🏻‍♀️', charName:'반짝이', title:'정화(丁火)', bg:'linear-gradient(145deg,#ffefe5,#f2b89b)', quote:'“어둠 속에서 은은하고 깊게 타오르는 촛불·별빛 같은 캐릭터”', trait:'집중력과 예술적 감수성, 속 깊은 따뜻함을 지니며 한 가지에 몰입할 때 강한 빛을 내는 기운입니다.', style:'로즈·캔들 앰버 컬러, 무드등·향초, 섬세한 디테일의 소품' },
+  { hanja:'戊', ko:'무', elem:'토', elemHanja:'土', yinYang:'양', face:'🐻', charName:'몽실이', title:'무토(戊土)', bg:'linear-gradient(145deg,#fff4dc,#e3be84)', quote:'“묵직한 산처럼 흔들림 없이 중심을 잡아주는 든든한 캐릭터”', trait:'신뢰감과 포용력, 뚝심이 강해 주변 사람들이 자연스럽게 기대고 의지하게 되는 기운입니다.', style:'베이지·샌드·브라운 톤, 포근한 패브릭, 안정감 있는 클래식 아이템' },
+  { hanja:'己', ko:'기', elem:'토', elemHanja:'土', yinYang:'음', face:'🐻', charName:'몽실이', title:'기토(己土)', bg:'linear-gradient(145deg,#fff2db,#dec08a)', quote:'“씨앗을 품어 열매를 맺게 하는 비옥한 밭처럼 살뜰한 캐릭터”', trait:'실용성과 현실 감각, 세심한 돌봄 능력이 뛰어나며 일상 속 작은 변화를 잘 챙기는 기운입니다.', style:'오트밀·카라멜 컬러, 실용적인 파우치·다이어리, 아기자기한 생활 소품' },
+  { hanja:'庚', ko:'경', elem:'금', elemHanja:'金', yinYang:'양', face:'🦢', charName:'루미', title:'경금(庚金)', bg:'linear-gradient(145deg,#f6f7fa,#cad2e2)', quote:'“단단하고 선명한 의지로 결단을 내리는 카리스마 캐릭터”', trait:'원칙과 정의감이 뚜렷하고 맺음이 분명하며, 목표가 생기면 단숨에 돌파하는 결단력이 돋보입니다.', style:'실버·화이트·차콜 조합, 미니멀한 라인, 깔끔한 메탈·가죽 소품' },
+  { hanja:'辛', ko:'신', elem:'금', elemHanja:'金', yinYang:'음', face:'🦢', charName:'루미', title:'신금(辛金)', bg:'linear-gradient(145deg,#f8f6fb,#d5d9ea)', quote:'“다듬을수록 맑게 빛나는 보석처럼 정교하고 예리한 캐릭터”', trait:'미적 기준과 분석력, 자존감이 높고 완성도를 중시하며 세련된 감각을 지닌 기운입니다.', style:'펄·아이보리·라이트 그레이, 정교한 주얼리·안경·문구류' },
+  { hanja:'壬', ko:'임', elem:'수', elemHanja:'水', yinYang:'양', face:'🧜🏻‍♀️', charName:'물결이', title:'임수(壬水)', bg:'linear-gradient(145deg,#e6f4ff,#9ac3e8)', quote:'“넓고 깊은 바다처럼 큰 그릇과 통찰력을 지닌 자유로운 캐릭터”', trait:'큰 흐름을 읽는 직관과 지혜, 포용력이 돋보이며 틀에 갇히지 않고 새롭게 시작하는 기운입니다.', style:'딥블루·아쿠아 컬러, 물결·바다 모티브, 여유로운 실루엣' },
+  { hanja:'癸', ko:'계', elem:'수', elemHanja:'水', yinYang:'음', face:'🧜🏻‍♀️', charName:'물결이', title:'계수(癸水)', bg:'linear-gradient(145deg,#ebf7ff,#b3d5f0)', quote:'“맑은 이슬과 봄비처럼 스며들어 마음을 적시는 지혜로운 캐릭터”', trait:'관찰력과 직관, 섬세한 통찰력이 뛰어나며 조용하지만 깊게 상황을 파악하는 기운입니다.', style:'스카이블루·미스트 그레이, 투명·글라스 소품, 잔잔한 감성 아이템' }
+];
+
+const BRANCHES = [
+  { hanja:'子', ko:'자', elem:'수', name:'자수(子水)', desc:'빠른 감각과 밤의 지혜를 품은 기운으로, 머리가 맑고 기민한 움직임을 만듭니다.' },
+  { hanja:'丑', ko:'축', elem:'토', name:'축토(丑土)', desc:'겨울 끝을 버텨내는 묵직한 땅의 기운으로, 인내심과 성실한 축적력을 더합니다.' },
+  { hanja:'寅', ko:'인', elem:'목', name:'인목(寅木)', desc:'새벽 숲의 생명력을 지닌 기운으로, 호기심과 도전 의지를 강하게 끌어올립니다.' },
+  { hanja:'卯', ko:'묘', elem:'목', name:'묘목(卯木)', desc:'봄기운이 무르익은 꽃과 싹의 기운으로, 친화력과 감각적인 표현력을 살립니다.' },
+  { hanja:'辰', ko:'진', elem:'토', name:'진토(辰土)', desc:'물기를 머금은 큰 땅의 기운으로, 포용력과 변화에 대응하는 저력을 만듭니다.' },
+  { hanja:'巳', ko:'사', elem:'화', name:'사화(巳火)', desc:'타오르는 불꽃과 영민함을 지닌 기운으로, 직관력과 빠른 판단력을 더해줍니다.' },
+  { hanja:'午', ko:'오', elem:'화', name:'오화(午火)', desc:'가장 뜨거운 한낮의 기운으로, 열정과 존재감, 솔직한 에너지를 증폭시킵니다.' },
+  { hanja:'未', ko:'미', elem:'토', name:'미토(未土)', desc:'여름의 열기를 품은 따뜻한 대지의 기운으로, 정서적 안정과 배려심을 키웁니다.' },
+  { hanja:'申', ko:'신', elem:'금', name:'신금(申金)', desc:'단단한 원석과 기민함을 지닌 기운으로, 현실 감각과 재치 있는 실행력을 줍니다.' },
+  { hanja:'酉', ko:'유', elem:'금', name:'유금(酉金)', desc:'정교하게 다듬어진 기운으로, 깔끔한 완성도와 기준을 세우는 힘을 보탭니다.' },
+  { hanja:'戌', ko:'술', elem:'토', name:'술토(戌土)', desc:'가을 끝자락의 단단한 흙 기운으로, 의리와 책임감, 지키는 힘을 강하게 합니다.' },
+  { hanja:'亥', ko:'해', elem:'수', name:'해수(亥水)', desc:'깊은 물의 근원을 품은 기운으로, 풍부한 감성과 내면의 성찰력을 깊게 만듭니다.' }
+];
+
+const ELEMENT_KO = { 목:'목(木)', 화:'화(火)', 토:'토(土)', 금:'금(金)', 수:'수(水)' };
+
+function calculateSolarDayPillar(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const targetUtcMs = Date.UTC(y, m - 1, d);
+  const baseUtcMs = Date.UTC(1900, 0, 1); // 1900-01-01 = 갑술일 (60갑자 index 10)
+  const diffDays = Math.floor((targetUtcMs - baseUtcMs) / 86400000);
+  const sexagenaryIndex = ((10 + diffDays) % 60 + 60) % 60;
+  const stemIndex = sexagenaryIndex % 10;
+  const branchIndex = sexagenaryIndex % 12;
+  return {
+    sexagenaryIndex,
+    stem: STEMS[stemIndex],
+    branch: BRANCHES[branchIndex]
+  };
+}
+
+function getSynergyText(stem, branch) {
+  if (stem.elem === branch.elem) {
+    return `${ELEMENT_KO[stem.elem]} 기운이 일간과 일지에 나란히 자리해 캐릭터의 색깔이 아주 선명합니다. 자기만의 개성과 소신이 뚜렷하게 드러납니다.`;
+  }
+  const pairs = {
+    '목-화': '나무가 불을 살리듯 표현력과 열정이 살아나며, 아이디어를 밖으로 펼치는 힘이 강합니다.',
+    '화-목': '봄날의 꽃과 빛처럼 따뜻함과 성장 에너지가 조화를 이루어 주변을 밝게 이끕니다.',
+    '목-토': '땅 위에 뿌리를 내린 나무처럼 현실 감각과 성장 욕구가 함께 작동해 탄탄한 기반을 만듭니다.',
+    '토-금': '흙이 금을 길러내듯 성실함 속에서 맺음과 완성도를 높이는 실속 있는 조합입니다.',
+    '금-수': '맑은 금속이 물을 길어내듯 논리와 통찰, 지혜로운 흐름을 만들어내는 조합입니다.',
+    '수-목': '물이 나무를 키워내듯 깊은 생각과 지혜가 새로운 배움과 성장으로 이어집니다.',
+    '화-토': '따뜻한 기운이 대지를 품듯 포용력과 현실적인 따뜻함이 균형을 이룹니다.'
+  };
+  return pairs[`${stem.elem}-${branch.elem}`] || `${ELEMENT_KO[stem.elem]} 일간과 ${branch.name}(${ELEMENT_KO[branch.elem]}) 일지가 만나 고유한 균형과 개성을 만들어냅니다.`;
+}
+
+document.getElementById('sajuForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const dateVal = document.getElementById('birth').value;
+  if (!dateVal) return;
+
+  const name = document.getElementById('name').value.trim() || '나의';
+  const calendar = document.querySelector('input[name="calendar"]:checked').value;
+  const gender = document.querySelector('input[name="gender"]:checked').value;
+  const timeVal = unknown.checked ? '시간 미상' : (timeSelect.value ? timeSelect.options[timeSelect.selectedIndex].text : '시간 미선택');
+
+  const { stem, branch } = calculateSolarDayPillar(dateVal);
+  const dayPillarKo = `${stem.ko}${branch.ko}일주`;
+  const dayPillarHanja = `${stem.hanja}${branch.hanja}`;
+
+  const result = document.getElementById('result');
+  const faceEl = document.getElementById('resultFace');
+  faceEl.textContent = stem.face;
+  faceEl.style.background = stem.bg;
+
+  document.getElementById('resultKicker').textContent =
+    calendar === 'lunar' ? 'SOLAR-EQUIVALENT DAY PILLAR (양력 기준 산출)' : 'YOUR DAY PILLAR CHARACTER';
+  document.getElementById('resultTitle').textContent = `${name}의 ${dayPillarKo}(${dayPillarHanja}) · ${stem.charName}`;
+  document.getElementById('resultPill').textContent =
+    `일간: ${stem.title} (${stem.yinYang}·${ELEMENT_KO[stem.elem]}) · 일지: ${branch.name}`;
+  document.getElementById('resultQuote').textContent = stem.quote;
+  document.getElementById('resultText').textContent =
+    `${dateVal} (${calendar === 'solar' ? '양력' : '음력 환산 기준'}) 출생 기준 일주는 ${dayPillarKo}(${dayPillarHanja})입니다. ` +
+    `핵심 캐릭터는 ${ELEMENT_KO[stem.elem]} 기운의 '${stem.charName}'이며, 일지 ${branch.name}의 기운이 더해져 ` +
+    `나만의 고유한 캐릭터 결을 이룹니다.`;
+
+  document.getElementById('resultChips').innerHTML =
+    `<span>일주: ${dayPillarKo}</span>` +
+    `<span>캐릭터: ${stem.charName}</span>` +
+    `<span>오행: ${ELEMENT_KO[stem.elem]} + ${ELEMENT_KO[branch.elem]}</span>` +
+    `<span>성별/시간: ${gender} · ${timeVal}</span>`;
+
+  document.getElementById('detailStem').textContent = `${stem.title} — ${stem.trait}`;
+  document.getElementById('detailBranch').textContent = `${branch.name} — ${branch.desc}`;
+  document.getElementById('detailSynergy').textContent = getSynergyText(stem, branch);
+  document.getElementById('detailStyle').textContent = stem.style;
+
+  result.style.display = 'block';
+  result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+function paymentNotice() {
+  alert('프리미엄 상품은 현재 가격과 구성만 미리보기로 제공하고 있어요. 실제 결제 기능은 아직 연결되지 않았습니다.');
+}
 </script>
 </body>
 </html>
