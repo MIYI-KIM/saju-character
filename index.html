@@ -47,7 +47,7 @@ footer{background:#11172b;color:#d6c8ad;text-align:center;padding:30px;font-size
 <div class="field" id="longitudeField" hidden><label for="longitude">출생지 경도 (동경 °)</label><input id="longitude" type="number" step="0.001" value="126.978"></div>
 <p class="hint">기본값은 한국 표준시(KST), 진태양시 보정 끔, 자정 기준이야. 학파에 따라 23시대 일자 기준과 대운 시작 시점 해석에 차이가 있을 수 있어.</p>
 <button class="btn" type="submit" style="width:100%;margin-top:14px">✦ 사주 원국 계산하기</button>
-</form><div class="result" id="result" aria-live="polite"><div class="kicker">YOUR SAJU RESULT</div><h3 id="resultTitle">나의 사주</h3><div class="pillars" id="pillars"></div><div id="character"></div><div id="elementInfo"></div><h4>십신 배치</h4><div class="data" id="tenGods"></div><h4>공망</h4><div class="data" id="voidBranches"></div><h4>대운 흐름</h4><div class="data" id="luck"></div><h4>세운 · 월운</h4><div class="section-note">연도별 세운과 절기 기준 월운은 다음 개발 단계에서 실제 간지 산출을 연결할 예정입니다. 아직 계산되지 않은 운세를 임의로 표시하지 않습니다.</div><p class="hint">계산 결과는 선택한 달력·시간·일자 경계 기준을 따릅니다. 대운 시작법 등 학파별 차이는 별도 표기합니다.</p></div></section>
+</form><div class="section-note" id="calcStatus" role="status" aria-live="polite">생년월일과 시간을 입력한 뒤 계산 버튼을 눌러 주세요.</div><div class="result" id="result" aria-live="polite"><div class="kicker">YOUR SAJU RESULT</div><h3 id="resultTitle">나의 사주</h3><div class="pillars" id="pillars"></div><div id="character"></div><div id="elementInfo"></div><h4>십신 배치</h4><div class="data" id="tenGods"></div><h4>공망</h4><div class="data" id="voidBranches"></div><h4>대운 흐름</h4><div class="data" id="luck"></div><h4>세운 · 월운</h4><div class="section-note">연도별 세운과 절기 기준 월운은 다음 개발 단계에서 실제 간지 산출을 연결할 예정입니다. 아직 계산되지 않은 운세를 임의로 표시하지 않습니다.</div><p class="hint">계산 결과는 선택한 달력·시간·일자 경계 기준을 따릅니다. 대운 시작법 등 학파별 차이는 별도 표기합니다.</p></div></section>
 <aside class="panel"><div class="kicker">HOW IT WORKS</div><h2>계산과 해석은 분리해요</h2><p class="desc">사주 네 기둥과 십신·대운은 만세력 엔진이 계산하고, 캐릭터와 설명은 그 결과를 바탕으로 구성해요. AI가 임의로 간지를 만들어내지 않도록 설계합니다.</p><div class="unlock">TEST MODE · 무료 사용자도 프리미엄 메뉴 전체 이용 가능</div><h3>계산 기준</h3><ul class="desc"><li>연주: 입춘 절입 순간 기준</li><li>월주: 12절의 절입 시각 기준</li><li>일주: 60갑자 일진 계산</li><li>시주: 일간과 출생 시각 기준</li><li>음력: 윤달 포함 음양력 변환 지원</li><li>선택 사항: 진태양시 및 23시대 일자 기준</li></ul><p class="hint">엔진 출처: manseryeok 오픈소스 라이브러리. 실제 서비스 출시 전에는 한국천문연구원 자료 및 독립 만세력과 경계일 검증을 추가해야 해.</p></aside></div></div>
 <section class="premium section" id="premium"><div class="head"><div class="kicker">PREMIUM · TEST UNLOCKED</div><h2>프리미엄 기능 테스트</h2><p>현재는 테스트 모드라 결제 없이 모든 메뉴를 열 수 있어요. 실제 결제는 연결되어 있지 않습니다.</p></div><div class="unlock">🔓 전체 프리미엄 기능 잠금 해제 · 실제 결제 없음</div><div class="plans">
 <article class="plan"><div class="kicker">FULL SAJU</div><h3>나의 사주 깊이보기</h3><div class="price">테스트 무료</div><ul><li>사주 원국 네 기둥</li><li>십신·공망·오행 배치</li><li>십천간 캐릭터</li><li>성격·직업·재물·관계 해석 영역</li></ul><button class="btn" type="button" data-premium="full">기능 열기</button></article>
@@ -56,9 +56,17 @@ footer{background:#11172b;color:#d6c8ad;text-align:center;padding:30px;font-size
 </div><div class="premium-result" id="premiumResult"><h3 id="premiumTitle">프리미엄 기능</h3><div class="premium-grid" id="premiumContent"><div class="premium-item"><b>계산 결과를 먼저 확인해 주세요.</b><p>사주 분석 화면에서 생년월일시를 입력하면 관련 데이터를 불러올 수 있습니다.</p></div></div><p class="hint">현재는 계산 결과 데이터와 화면 흐름을 테스트하는 단계야. AI 심층 해석, 월별 운세, PDF 저장, 회원별 분석 기록은 아직 별도 API·저장 기능 연결 전이야.</p></div></section>
 </main><footer>✿ 사주캐릭터 · SAJU CHARACTER<br>전통 명리학을 바탕으로 한 자기 이해용 참고 콘텐츠입니다. 중요한 의사결정을 대신하지 않습니다.<br>TEST MODE · 결제 비활성화</footer>
 <script type="module">
-import { calculateFourPillars } from "https://esm.sh/manseryeok@2";
-
 const TEST_MODE = true;
+let enginePromise = null;
+async function getCalculator(){
+ if(!enginePromise){
+  enginePromise = import("https://cdn.jsdelivr.net/npm/manseryeok@2.0.0/+esm").then(mod=>{
+   if(typeof mod.calculateFourPillars !== "function") throw new Error("만세력 계산 함수(calculateFourPillars)를 찾을 수 없습니다.");
+   return mod.calculateFourPillars;
+  }).catch(err=>{enginePromise=null;throw err;});
+ }
+ return enginePromise;
+}
 const STEM_CHARACTER = {
 '갑':{name:'큰 나무',face:'🌳',element:'목(木)',line:'곧게 뻗는 큰 나무와 소나무처럼 개척과 성장의 상징'},
 '을':{name:'덩굴과 꽃',face:'🌿',element:'목(木)',line:'유연하게 뻗는 덩굴과 꽃처럼 적응과 생명력의 상징'},
