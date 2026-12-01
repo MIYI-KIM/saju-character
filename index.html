@@ -133,7 +133,7 @@ function openPremium(type){
  if(!r){html='<div class="premium-item"><b>사주 계산이 먼저 필요해요.</b><p>위의 사주 분석에서 생년월일시를 입력하면 결과를 이곳에 연결할 수 있습니다.</p></div>';}
  else if(type==='full'){
   html='<div class="premium-item"><b>사주 원국</b><p>'+escapeHtml(r.toString())+'</p></div><div class="premium-item"><b>십신 배치</b>'+renderTenGods(r.tenGods)+'</div><div class="premium-item"><b>공망</b><p>'+(r.voidBranches||[]).map(x=>escapeHtml(x)+'공망').join(', ')+'</p></div><div class="premium-item"><b>오행 배치</b><p>'+[r.yearElement,r.monthElement,r.dayElement,r.hourElement].map((x,i)=>['년주','월주','일주','시주'][i]+': 천간 '+x.stem+' · 지지 '+x.branch).join('<br>')+'</p></div><div class="premium-item"><b>심층 해석 연결 상태</b><p>원국 데이터 연결 완료. 신강·신약, 지장간 전체 분석, 직업·재물·관계 해석은 검증된 해석 규칙을 추가한 뒤 제공할 예정입니다.</p></div>';
- } }else if(type==='luck'){
+ }else if(type==='luck'){
   html='<div class="premium-item"><b>대운</b>'+renderLuck(r.luckPillars)+'</div><div class="premium-item"><b>세운·월운</b><p>연도별 세운과 절기 기준 월운은 다음 단계에서 간지 산출을 연결합니다. 현재는 계산하지 않은 값을 표시하지 않습니다.</p></div>';
  }else{
   const stem=r.day.heavenlyStem,c=STEM_CHARACTER[stem];
