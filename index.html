@@ -30,7 +30,7 @@
 .character-copy h3{margin:0 0 8px;color:var(--navy);font-size:22px}.character-copy p{margin:7px 0;font-size:13px;line-height:1.8}
 .character-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .premium-item h4{color:var(--navy);margin:0 0 8px}.premium-item ul{font-size:12px;line-height:1.9;padding-left:18px;color:#625a58}.premium-item .metric{font-size:25px;font-weight:900;color:var(--navy)}
-.premium-wide{grid-column:1/-1}.element-bars{display:grid;gap:9px;margin-top:12px}.element-bar{display:grid;grid-template-columns:32px 1fr 24px;gap:8px;align-items:center;font-size:12px}.element-track{height:9px;background:#f0ece5;border-radius:99px;overflow:hidden}.element-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#c69b62,#e5c99d)}
+.simple-intro{background:#fff;border:1px solid #eadfce;border-radius:14px;padding:16px;margin:12px 0}.simple-intro h4{margin:0 0 7px;color:var(--navy);font-size:16px}.simple-intro p{margin:5px 0;color:#645b59;line-height:1.85;font-size:13px}.simple-points{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.simple-point{background:#fff;border:1px solid #eee3d3;border-radius:12px;padding:12px}.simple-point b{display:block;color:var(--navy);font-size:12px;margin-bottom:5px}.simple-point span{font-size:12px;line-height:1.7;color:#6d6461}.simple-pillar-note{background:#f5eddf;border-radius:14px;padding:16px;margin-top:14px}.simple-pillar-note b{color:var(--navy)}.simple-pillar-note p{font-size:12px;line-height:1.7;color:#6d6461}.simple-pillar-note .btn{font-size:12px;padding:9px 15px}.premium-chapter{grid-column:1/-1;background:#f7f0e5;border:1px solid #e7d8c2;border-radius:12px;padding:13px 15px;color:var(--navy);font-weight:900;margin-top:5px}.premium-item .subhead{font-size:13px;color:#72583b;font-weight:900;margin:12px 0 5px}.premium-item p{margin:7px 0}.premium-item .small-note{font-size:11px;color:#95877b;line-height:1.7}.premium-item .detail-list{padding-left:18px;margin:7px 0}.premium-item .detail-list li{font-size:12px;line-height:1.9;color:#625a58}.premium-wide{grid-column:1/-1}.element-bars{display:grid;gap:9px;margin-top:12px}.element-bar{display:grid;grid-template-columns:32px 1fr 24px;gap:8px;align-items:center;font-size:12px}.element-track{height:9px;background:#f0ece5;border-radius:99px;overflow:hidden}.element-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#c69b62,#e5c99d)}
 @media(max-width:760px){.character-card{grid-template-columns:1fr}.mascot-stage{min-height:175px}.premium-grid{grid-template-columns:1fr}.premium-wide{grid-column:auto}}
 
 .premium{background:var(--navy);color:#fff1da}.premium .head h2{color:#fff1da}.premium .head p{color:#d2c7b8}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.plan{background:#fffaf1;color:var(--ink);border-radius:17px;padding:22px}.plan h3{font:21px Georgia,serif}.price{font-size:26px;font-weight:900}.plan ul{font-size:12px;line-height:2;color:#766d68;padding-left:18px}.plan .btn{width:100%;text-align:center}.unlock{background:#fff1d5;color:#60451e;border-radius:10px;padding:12px;font-size:12px;font-weight:800;text-align:center;margin-bottom:18px}
@@ -67,7 +67,7 @@ footer{background:#11172b;color:#d6c8ad;text-align:center;padding:30px;font-size
 <div class="field" id="longitudeField" hidden><label for="longitude">출생지 경도 (동경 °)</label><input id="longitude" type="number" step="0.001" value="126.978"></div>
 <p class="hint">기본값은 한국 표준시(KST), 진태양시 보정 끔, 자정 기준이야. 학파에 따라 23시대 일자 기준과 대운 시작 시점 해석에 차이가 있을 수 있어.</p>
 <button class="btn" type="submit" style="width:100%;margin-top:14px">✦ 사주 원국 계산하기</button>
-</form><div class="section-note" id="calcStatus" role="status" aria-live="polite">생년월일과 시간을 입력한 뒤 계산 버튼을 눌러 주세요.</div><div class="result" id="result" aria-live="polite"><div class="kicker">YOUR SAJU RESULT</div><h3 id="resultTitle">나의 사주</h3><div class="pillars" id="pillars"></div><div id="character"></div><div id="elementInfo"></div><h4>십신 배치</h4><div class="data" id="tenGods"></div><h4>공망</h4><div class="data" id="voidBranches"></div><h4>대운 흐름</h4><div class="data" id="luck"></div><h4>세운 · 월운</h4><div class="section-note">연도별 세운과 절기 기준 월운은 다음 개발 단계에서 실제 간지 산출을 연결할 예정입니다. 아직 계산되지 않은 운세를 임의로 표시하지 않습니다.</div><p class="hint">계산 결과는 선택한 달력·시간·일자 경계 기준을 따릅니다. 대운 시작법 등 학파별 차이는 별도 표기합니다.</p></div></section>
+</form><div class="section-note" id="calcStatus" role="status" aria-live="polite">생년월일과 시간을 입력한 뒤 계산 버튼을 눌러 주세요.</div><div class="result" id="result" aria-live="polite"><div class="kicker">YOUR SAJU STORY</div><h3 id="resultTitle">나의 사주 소개</h3><div id="character"></div><div id="elementInfo"></div><div class="simple-pillar-note"><b>내 사주를 더 깊이 알고 싶다면?</b><p>나를 이루는 네 기둥과 오행, 성향·재능·관계·재물·인생의 흐름을 프리미엄 리포트에서 자세히 살펴볼 수 있어.</p><a class="btn secondary" href="#premium">내 사주 자세히 보기 ↓</a></div></div></section>
 <aside class="panel"><div class="kicker">HOW IT WORKS</div><h2>계산과 해석은 분리해요</h2><p class="desc">사주 네 기둥과 십신·대운은 만세력 엔진이 계산하고, 캐릭터와 설명은 그 결과를 바탕으로 구성해요. AI가 임의로 간지를 만들어내지 않도록 설계합니다.</p><div class="unlock">TEST MODE · 무료 사용자도 프리미엄 메뉴 전체 이용 가능</div><h3>계산 기준</h3><ul class="desc"><li>연주: 입춘 절입 순간 기준</li><li>월주: 12절의 절입 시각 기준</li><li>일주: 60갑자 일진 계산</li><li>시주: 일간과 출생 시각 기준</li><li>음력: 윤달 포함 음양력 변환 지원</li><li>선택 사항: 진태양시 및 23시대 일자 기준</li></ul><p class="hint">엔진 출처: manseryeok 오픈소스 라이브러리. 실제 서비스 출시 전에는 한국천문연구원 자료 및 독립 만세력과 경계일 검증을 추가해야 해.</p></aside></div></div>
 <section class="premium section" id="premium"><div class="head"><div class="kicker">PREMIUM · TEST UNLOCKED</div><h2>프리미엄 기능 테스트</h2><p>현재는 테스트 모드라 결제 없이 모든 메뉴를 열 수 있어요. 실제 결제는 연결되어 있지 않습니다.</p></div><div class="unlock">🔓 전체 프리미엄 기능 잠금 해제 · 실제 결제 없음</div><div class="plans">
 <article class="plan"><div class="kicker">FULL SAJU</div><h3>나의 사주 깊이보기</h3><div class="price">테스트 무료</div><ul><li>사주 원국 네 기둥</li><li>십신·공망·오행 배치</li><li>십천간 캐릭터</li><li>성격·직업·재물·관계 해석 영역</li></ul><button class="btn" type="button" data-premium="full">기능 열기</button></article>
@@ -152,17 +152,10 @@ function renderElementBars(counts){
 }
 function showResult(r,nickname,options){
  const obj=r.toObject(), hanja=r.toHanjaObject();
- $('resultTitle').textContent=(nickname||'나의')+' 사주 원국';
- $('pillars').innerHTML=pillarCard('연주',obj.year,hanja.year.hanja)+' '+pillarCard('월주',obj.month,hanja.month.hanja)+' '+pillarCard('일주',obj.day,hanja.day.hanja)+' '+pillarCard('시주',obj.hour,hanja.hour.hanja);
+ $('resultTitle').textContent=(nickname||'나의')+' 사주 소개';
  const dayStem=r.day.heavenlyStem, char=STEM_CHARACTER[dayStem], profile=STEM_PROFILE[dayStem];
  $('character').innerHTML=renderCharacter(dayStem,r.day.earthlyBranch);
- const el=[r.yearElement,r.monthElement,r.dayElement,r.hourElement];
- const counts={목:0,화:0,토:0,금:0,수:0};
- el.forEach(pair=>{counts[pair.stem]++;counts[pair.branch]++;});
- $('elementInfo').innerHTML='<h4>천간·지지 오행 배치 (겉으로 드러난 8글자 기준)</h4>'+Object.entries(counts).map(([k,v])=>'<span class="pill">'+k+' '+v+'</span>').join('')+'<p class="hint">이 수치는 지장간을 포함하지 않은 단순 배치 집계이며, 신강·신약이나 용신 판단으로 사용하면 안 됩니다.</p>';
- $('tenGods').innerHTML=renderTenGods(r.tenGods);
- $('voidBranches').innerHTML=(r.voidBranches||[]).map(branch=>'<span class="pill">'+escapeHtml(branch)+'공망</span>').join('')||'<p>공망 정보가 없습니다.</p>';
- $('luck').innerHTML=renderLuck(r.luckPillars);
+ $('elementInfo').innerHTML='<div class="simple-intro"><h4>나를 설명하는 한 문장</h4><p>'+profile.core+'</p><p>'+profile.strength+'라는 장점을 살리고, '+profile.caution+'라는 점을 기억하면 좋아.</p></div><div class="simple-points"><div class="simple-point"><b>타고난 강점</b><span>'+profile.strength+'</span></div><div class="simple-point"><b>성장 포인트</b><span>'+profile.caution+'</span></div><div class="simple-point"><b>잘 어울리는 방향</b><span>'+profile.work+'</span></div></div>';
  $('result').style.display='block';
  lastResult={r,obj,hanja,options,char};
 }
@@ -214,18 +207,30 @@ function openPremium(type){
   const tenGodHtml=renderTenGods(r.tenGods);
   const elementHtml=renderElementBars(counts);
   if(type==='full'){
+   const pillarMeaning=[['년주','어린 시절의 환경과 뿌리, 바깥에서 보이는 첫인상을 살펴보는 자리'],['월주','사회생활의 방식과 성장 과정, 일하는 환경을 살펴보는 자리'],['일주','나 자신과 가까운 관계의 기본 성향을 살펴보는 자리'],['시주','내면의 바람과 장기적인 관심사, 후반의 삶을 상징적으로 살펴보는 자리']];
+   const pillarDetail=pillars.map(([label,x],i)=>'<div class="premium-item"><b>'+label+' · '+escapeHtml(x.heavenlyStem)+escapeHtml(x.earthlyBranch)+'</b><p>'+pillarMeaning[i][1]+'</p><p class="small-note">이 기둥의 천간·지지: '+escapeHtml(x.heavenlyStem)+' / '+escapeHtml(x.earthlyBranch)+'. 세부 십신과 지장간은 아래 배치표를 함께 참고해.</p></div>').join('');
+   const tenGodRows=['year','month','day','hour'].map((key,i)=>'<tr><th>'+['년주','월주','일주','시주'][i]+'</th><td>'+escapeHtml(r.tenGods[key].stem)+'</td><td>'+escapeHtml(r.tenGods[key].branch)+'</td></tr>').join('');
+   const tenGodExplain='<table class="info-table"><thead><tr><th>자리</th><th>천간 십신</th><th>지지 십신</th></tr></thead><tbody>'+tenGodRows+'</tbody></table><p class="small-note">십신은 일간을 기준으로 다른 글자와의 관계를 분류한 전통 명리 용어야. 표의 명칭을 단독으로 길흉으로 판단하지 않고, 어느 기둥에 놓였는지와 전체 조합을 함께 읽어야 해.</p>';
    $('premiumContent').innerHTML=
-    '<div class="premium-item premium-wide"><h4>① 나의 중심 기질</h4><b>'+escapeHtml(stem)+'일간 · '+p.name+'</b><p>'+p.core+'</p><p><b>핵심 키워드</b> · '+p.tag+'</p><p>이 해석은 일간의 전통적 상징을 바탕으로 한 성향 참고 자료이며, 실제 성격이나 미래를 단정하지 않아.</p></div>'+
-    '<div class="premium-item premium-wide"><h4>② 사주 원국 네 기둥</h4><div class="premium-grid">'+pillarHtml+'</div></div>'+
-    '<div class="premium-item"><h4>③ 오행 분포</h4><p>'+elementText+'</p>'+elementHtml+'</div>'+
-    '<div class="premium-item"><h4>④ 십신 배치</h4>'+tenGodHtml+'</div>'+
-    '<div class="premium-item"><h4>⑤ 강점으로 살릴 부분</h4><ul><li>'+p.strength+'</li><li>일간의 상징을 자신의 생활 방식과 연결해 꾸준히 발전시키는 태도</li><li>원국의 다른 기둥과 십신 배치를 함께 살펴 균형 있게 판단하기</li></ul></div>'+
-    '<div class="premium-item"><h4>⑥ 주의해 볼 습관</h4><ul><li>'+p.caution+'</li><li>한 가지 지표만으로 성격이나 운을 단정하지 않기</li><li>중요한 결정은 현실의 정보와 조건을 함께 확인하기</li></ul></div>'+
-    '<div class="premium-item"><h4>⑦ 일과 재능의 방향</h4><p>'+p.work+'</p></div>'+
-    '<div class="premium-item"><h4>⑧ 재물 습관 테마</h4><p>'+p.money+'</p><p class="hint">투자 수익이나 재물의 발생을 예언하는 내용은 아니야.</p></div>'+
-    '<div class="premium-item"><h4>⑨ 관계와 애정 테마</h4><p>'+p.love+'</p></div>'+
-    '<div class="premium-item"><h4>⑩ 생활 리듬과 회복</h4><p>'+p.rest+'</p></div>'+
-    '<div class="premium-item premium-wide"><h4>⑪ 공망</h4><p>'+(r.voidBranches||[]).map(x=>escapeHtml(x)+'공망').join(' · ')+'</p><p class="hint">공망은 전통 명리의 참고 항목이며 단독으로 길흉을 판단하지 않아.</p></div>';
+    '<div class="premium-chapter">PART 1 · 나라는 사람의 기본 설계</div>'+
+    '<div class="premium-item premium-wide"><h4>① 나의 중심 기질 — '+escapeHtml(stem)+'일간</h4><b>'+p.name+'의 상징</b><p>'+p.core+'</p><p><b>핵심 키워드</b> · '+p.tag+'</p><p>일간은 사주에서 나 자신을 상징하는 중심 글자야. 아래 내용은 이 상징을 바탕으로 한 자기 이해용 해석이며, 실제 성격을 확정하거나 미래를 단정하는 진단은 아니야.</p></div>'+
+    '<div class="premium-item"><h4>② 타고난 강점</h4><p>'+p.strength+'</p><p>이 강점이 잘 발휘되는 환경을 찾고, 작은 성취를 반복해 자신만의 방식으로 키워 가는 것이 좋아.</p></div>'+
+    '<div class="premium-item"><h4>③ 조심하면 좋은 습관</h4><p>'+p.caution+'</p><p>약점이라기보다 강점이 지나치게 사용될 때 생길 수 있는 균형 과제로 이해하면 좋아.</p></div>'+
+    '<div class="premium-chapter">PART 2 · 사주 네 기둥 자세히 읽기</div>'+
+    '<div class="premium-item premium-wide"><h4>④ 나의 사주 원국</h4><div class="premium-grid">'+pillarHtml+'</div><p class="small-note">네 기둥은 태어난 해·달·날·시간을 간지로 나타낸 것이야.</p></div>'+
+    '<div class="premium-grid premium-wide">'+pillarDetail+'</div>'+
+    '<div class="premium-item premium-wide"><h4>⑤ 십신 배치와 읽는 법</h4>'+tenGodExplain+'</div>'+
+    '<div class="premium-chapter">PART 3 · 오행과 성향의 균형</div>'+
+    '<div class="premium-item"><h4>⑥ 겉으로 드러난 오행 분포</h4><p>'+elementText+'</p>'+elementHtml+'</div>'+
+    '<div class="premium-item"><h4>⑦ 오행을 해석할 때 주의할 점</h4><p>현재 그래프는 천간과 지지 여덟 글자만 단순 집계한 참고 자료야. 지장간, 계절의 힘, 통근과 생극 관계를 반영한 정밀한 오행 분석은 아니므로 숫자가 많다고 강하다거나 적다고 부족하다고 단정하지 않아.</p></div>'+
+    '<div class="premium-chapter">PART 4 · 생활 속에서 살펴보는 나의 모습</div>'+
+    '<div class="premium-item"><h4>⑧ 일과 재능</h4><p>'+p.work+'</p><p>일을 선택할 때는 직업 이름보다 어떤 환경에서 집중이 잘 되는지, 자율성·협업·속도·완성도 중 무엇이 중요한지 살펴봐.</p></div>'+
+    '<div class="premium-item"><h4>⑨ 돈과 소비 습관</h4><p>'+p.money+'</p><p>재물운을 단순히 돈이 들어오는지로만 보지 말고, 계획·소비·저축·위험 관리 등 실제 행동 습관과 함께 점검하는 것이 좋아.</p><p class="small-note">투자 수익이나 재산의 증감을 예언하는 내용은 아니야.</p></div>'+
+    '<div class="premium-item"><h4>⑩ 연애와 애정 관계</h4><p>'+p.love+'</p><p>내가 편안함을 느끼는 소통 방식과 상대에게 바라는 신뢰의 형태를 생각해 보는 참고 주제야.</p></div>'+
+    '<div class="premium-item"><h4>⑪ 가족·친구·사회적 관계</h4><p>'+p.core+' 관계에서는 '+p.strength+'를 장점으로 활용하고, '+p.caution+'라는 점을 함께 살펴봐.</p></div>'+
+    '<div class="premium-item"><h4>⑫ 스트레스와 회복 방식</h4><p>'+p.rest+'</p><p>나에게 맞는 회복 루틴을 찾고, 피로가 쌓이기 전에 쉬는 시간을 일정에 넣어 보자.</p></div>'+
+    '<div class="premium-item"><h4>⑬ 성장 전략과 실천 과제</h4><ul class="detail-list"><li>강점 '+p.strength+'을 활용할 수 있는 일을 한 가지 정하기</li><li>주의점 '+p.caution+'을 줄이기 위한 작은 행동을 정하기</li><li>일주일에 한 번 나의 에너지와 관계, 소비 습관을 돌아보기</li><li>사주 해석보다 실제 경험과 선택의 결과를 우선해 조정하기</li></ul></div>'+
+    '<div class="premium-item"><h4>⑭ 공망 참고 정보</h4><p>'+(r.voidBranches||[]).map(x=>escapeHtml(x)+'공망').join(' · ')+'</p><p class="small-note">공망은 전통 명리에서 참고하는 보조 개념이야. 단독으로 나쁜 운이나 결핍을 뜻한다고 해석하지 않아.</p></div>';
   }else if(type==='luck'){
    const luck=r.luckPillars;
    $('premiumContent').innerHTML=
