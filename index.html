@@ -199,12 +199,50 @@ footer{background:#11172b;color:#d6c8ad;text-align:center;padding:30px;font-size
  .month-date{font-size:14px!important}
  .month-card .small-note{font-size:14px;line-height:1.9}
 }
+
+/* Hero: ten heavenly-stem mascots form a little five-element universe */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 48%,#55577c 0%,#343958 34%,#1c2340 72%,#151b32 100%)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero:before{width:520px;height:520px;right:3%;top:-260px;border:1px solid #f4d9a51c;box-shadow:0 0 0 34px #f4d9a509,0 0 0 78px #f4d9a506}
+.hero:after{width:8px;height:8px;right:16%;top:18%;background:#f9d99d;box-shadow: -240px 110px 0 1px #fff0c9, -110px 310px 0 #f6dba5, 120px 240px 0 1px #fff0c9, 240px 70px 0 #fff0c9}
+.hero-in{position:relative;z-index:1;grid-template-columns:1fr 1.05fr;gap:24px}
+.hero h1{font-size:clamp(38px,5vw,58px);letter-spacing:-1.5px;text-shadow:0 5px 24px #080d2380}
+.hero p{font-size:15px}
+.hero-universe{position:relative;width:100%;max-width:520px;height:420px;margin:auto;filter:none;isolation:isolate}
+.universe-orbit{position:absolute;left:50%;top:50%;border:1px solid #f6dfb45c;border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg)}
+.orbit-one{width:92%;height:57%}.orbit-two{width:72%;height:88%;transform:translate(-50%,-50%) rotate(58deg);border-color:#b9c8ed42}
+.universe-core{position:absolute;left:50%;top:50%;width:112px;height:112px;transform:translate(-50%,-50%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 28%,#fff2d5,#d5b8d2 42%,#7d83b5 78%);box-shadow:0 0 35px #e8d2f477,0 0 0 9px #ffffff0d;color:#31304f;text-align:center}
+.universe-core span{font-size:13px;font-weight:900;letter-spacing:3px}.universe-core b{font-size:10px;line-height:1.05;letter-spacing:1px;margin-top:4px}
+.hero-mascot{position:absolute;width:112px;text-align:center;z-index:2;animation:mascotFloat 5s ease-in-out infinite}
+.hero-mascot .stem-art{height:94px;width:100%;background:radial-gradient(ellipse at 50% 70%,#ffffff26,transparent 70%);border-radius:22px}
+.hero-mascot .stem-art svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 7px 8px #090d2470)}
+.hero-mascot>span{display:inline-block;padding:4px 9px;border:1px solid #fff3;border-radius:30px;background:#202747bd;color:#fff2dc;font-size:11px;font-weight:800;letter-spacing:.5px;backdrop-filter:blur(8px)}
+.mascot-갑{left:4%;top:5%;animation-delay:-.3s}.mascot-을{left:34%;top:0;animation-delay:-1.2s}.mascot-병{right:1%;top:12%;animation-delay:-2s}.mascot-정{left:0;top:49%;animation-delay:-2.8s}.mascot-무{right:0;top:52%;animation-delay:-.8s}.mascot-기{left:10%;bottom:0;animation-delay:-1.7s}.mascot-경{left:38%;bottom:-2%;animation-delay:-2.4s}.mascot-신{right:8%;bottom:0;animation-delay:-.5s}.mascot-임{left:23%;top:34%;animation-delay:-3.2s}.mascot-계{right:22%;top:33%;animation-delay:-1.4s}
+.universe-star{position:absolute;color:#ffe7b5;text-shadow:0 0 14px #ffe7b5;font-size:22px}.star-a{left:24%;top:19%}.star-b{right:18%;top:8%;font-size:28px}.star-c{right:17%;bottom:17%}
+@keyframes mascotFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media(max-width:760px){
+ .hero{padding:48px 18px 32px}
+ .hero-in{grid-template-columns:1fr;gap:12px}
+ .hero h1{font-size:clamp(36px,10vw,46px);line-height:1.2;margin:14px 0}
+ .hero p br{display:none}
+ .hero-universe{height:360px;max-width:420px;margin:6px auto 0}
+ .hero-mascot{width:82px}
+ .hero-mascot .stem-art{height:76px}
+ .hero-mascot>span{font-size:10px;padding:3px 7px}
+ .universe-core{width:88px;height:88px}
+ .mascot-갑{left:1%;top:2%}.mascot-을{left:34%;top:0}.mascot-병{right:0;top:4%}
+ .mascot-정{left:0;top:43%}.mascot-무{right:0;top:44%}
+ .mascot-기{left:4%;bottom:0}.mascot-경{left:34%;bottom:-1%}.mascot-신{right:4%;bottom:0}
+ .mascot-임{left:16%;top:25%}.mascot-계{right:16%;top:25%}
+}
+@media(prefers-reduced-motion:reduce){.hero-mascot{animation:none}}
+
 </style>
 </head>
 <body>
 <header class="top"><a class="brand" href="#home">✿ 사주캐릭터<small>SAJU CHARACTER</small></a><nav class="nav"><a href="#characters">캐릭터</a><a href="#analysis">사주 분석</a><a href="#account" id="accountNav">회원·마이페이지</a><a href="#premium">프리미엄</a></nav><span class="test">TEST MODE · 결제 테스트</span></header>
 <main>
-<section class="hero" id="home"><div class="hero-in"><div><div class="eyebrow">MY SAJU, MY CHARACTER</div><h1>사주가 만드는<br>나만의 작은 우주</h1><p>정확한 만세력 계산을 바탕으로 네 기둥을 확인하고,<br>나를 닮은 십천간 캐릭터를 만나보세요.</p><a class="btn" href="#analysis">내 사주 캐릭터 찾기 →</a></div><div class="hero-art">🌙🌳</div></div></section>
+<section class="hero" id="home"><div class="hero-in"><div><div class="eyebrow">MY SAJU, MY CHARACTER</div><h1>사주가 만드는<br>나만의 작은 우주</h1><p>정확한 만세력 계산을 바탕으로 네 기둥을 확인하고,<br>나를 닮은 십천간 캐릭터를 만나보세요.</p><a class="btn" href="#analysis">내 사주 캐릭터 찾기 →</a></div><div class="hero-art hero-universe" aria-label="십천간 캐릭터들이 모여 있는 작은 우주"><div class="universe-orbit orbit-one"></div><div class="universe-orbit orbit-two"></div><div class="universe-core"><span>五行</span><b>MY<br>UNIVERSE</b></div><div class="hero-mascot mascot-갑"><div class="stem-art" data-stem="갑"></div><span>갑목</span></div><div class="hero-mascot mascot-을"><div class="stem-art" data-stem="을"></div><span>을목</span></div><div class="hero-mascot mascot-병"><div class="stem-art" data-stem="병"></div><span>병화</span></div><div class="hero-mascot mascot-정"><div class="stem-art" data-stem="정"></div><span>정화</span></div><div class="hero-mascot mascot-무"><div class="stem-art" data-stem="무"></div><span>무토</span></div><div class="hero-mascot mascot-기"><div class="stem-art" data-stem="기"></div><span>기토</span></div><div class="hero-mascot mascot-경"><div class="stem-art" data-stem="경"></div><span>경금</span></div><div class="hero-mascot mascot-신"><div class="stem-art" data-stem="신"></div><span>신금</span></div><div class="hero-mascot mascot-임"><div class="stem-art" data-stem="임"></div><span>임수</span></div><div class="hero-mascot mascot-계"><div class="stem-art" data-stem="계"></div><span>계수</span></div><span class="universe-star star-a">✦</span><span class="universe-star star-b">✧</span><span class="universe-star star-c">✦</span></div></div></section>
 <section class="section" id="characters"><div class="head"><div class="kicker">TEN HEAVENLY STEMS</div><h2>십천간 캐릭터 도감</h2><p>같은 오행 안에서도 양간과 음간의 성격과 상징은 달라요.</p></div><div class="grid10">
 <article class="person"><div class="face stem-art" data-stem="갑"></div><b>갑목 · 큰 나무</b><small>양목 甲</small><p>곧게 뻗는 기둥나무와 소나무</p></article>
 <article class="person"><div class="face stem-art" data-stem="을"></div><b>을목 · 덩굴과 꽃</b><small>음목 乙</small><p>유연하게 뻗는 넝쿨과 화초</p></article>
