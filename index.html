@@ -228,7 +228,7 @@ function tenGodFor(dayStem,targetStem){
  return same?'편인':'정인';
 }
 const YEARLY_MONTHS=[
- {name:'1월',pillar:'辛丑',stem:'신',branch:'축',start:'1월 5일 23:10 전후',note:'1월 1일부터 소한 전까지는 전년의 자월 흐름이며, 소한 이후 축월로 넘어가.'},
+ {name:'1월',pillar:'庚子 → 辛丑',stem:'신',branch:'축',start:'1월 1~5일 23:10 전후 庚子 → 이후 辛丑',note:'1월 1일부터 5일 23:10 전까지는 전년 병오년의 경자월, 소한 절입 이후 입춘 전까지는 신축월이야. 1월은 월주가 두 구간으로 나뉘어.'},
  {name:'2월',pillar:'壬寅',stem:'임',branch:'인',start:'2월 4일 10:46',note:'입춘부터 정미년의 인월이 시작돼.'},
  {name:'3월',pillar:'癸卯',stem:'계',branch:'묘',start:'3월 6일 04:40',note:'경칩 절입부터 묘월로 전환돼.'},
  {name:'4월',pillar:'甲辰',stem:'갑',branch:'진',start:'4월 5일 09:17',note:'청명 절입부터 진월이 시작돼.'},
@@ -245,8 +245,6 @@ const CLASH={자:'오',오:'자',축:'미',미:'축',인:'신',신:'인',묘:'�
 function annualFortuneHTML(r,dayStem){
  const annualGod=tenGodFor(dayStem,'정'), earthGod=tenGodFor(dayStem,'기');
  const natalBranches=['year','month','day','hour'].map(k=>r[k]?.earthlyBranch).filter(Boolean);
- const clashes=natalBranches.filter(b=>b==='축'||b==='자'||b==='인'||b==='묘'||b==='진'||b==='사'||b==='오'||b==='신'||b==='유'||b==='술'||b==='해'||b==='미').filter((b,i,a)=>a.indexOf(b)===i&&CLASH[b]==='축' /* placeholder */);
- const hasWei=natalBranches.includes('축'),hasChou=natalBranches.includes('축'),hasZi=natalBranches.includes('자'),hasChouWei=natalBranches.includes('축');
  const yearRelation=hasChou?'원국의 축(丑)과 세운의 미(未)가 축미충을 이루는지 살펴야 하는 해':'원국의 지지와 미(未)의 관계를 함께 살펴야 하는 해';
  const stemMeaning={
  비견:'동료·경쟁·자기주도성이 부각되는 흐름. 협업에서는 역할과 책임을 분명히 하고 독자적인 판단도 균형 있게 가져가.',
