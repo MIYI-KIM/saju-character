@@ -37,6 +37,109 @@
 .premium-result{display:none;margin-top:25px;background:#fffaf1;color:var(--ink);border-radius:18px;padding:24px}.premium-result h3{font:22px Georgia,serif;color:var(--navy)}.premium-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.premium-item{background:white;border:1px solid var(--line);border-radius:12px;padding:14px}.premium-item b{display:block;margin-bottom:7px}.premium-item p{font-size:12px;line-height:1.7;color:var(--muted)}.account-wrap{max-width:1080px;margin:0 auto;padding:42px 22px}.account-modal{position:fixed;inset:0;z-index:20;background:#171d35b8;display:none;align-items:center;justify-content:center;padding:20px}.account-modal.open{display:flex}.account-modal .account-wrap{width:min(100%,760px);max-height:90vh;overflow:auto;padding:0}.account-close{float:right;border:0;border-radius:50%;width:36px;height:36px;cursor:pointer;background:#eee5d7;color:#343044;font-size:20px}.account-panel{background:#fffdf8;border:1px solid var(--line);border-radius:18px;padding:22px}.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.account-form input{width:100%;padding:11px;border:1px solid #e4d9c9;border-radius:9px;margin:6px 0 10px}.account-status{font-size:12px;line-height:1.7;color:#75695e;background:#f7f0e5;border-radius:10px;padding:11px;margin-top:12px}.account-actions{display:flex;gap:8px;flex-wrap:wrap}.account-actions button{border:0;border-radius:99px;padding:10px 16px;cursor:pointer}.shinsal-card{background:#fff;border:1px solid #eadfce;border-radius:12px;padding:14px}.shinsal-card h4{margin:0 0 6px;color:var(--navy)}.shinsal-card p{font-size:12px;line-height:1.75;color:#625a58}@media(max-width:760px){.account-grid{grid-template-columns:1fr}}
 footer{background:#11172b;color:#d6c8ad;text-align:center;padding:30px;font-size:12px;line-height:2}
 @media(max-width:760px){.hero-in,.split-in{grid-template-columns:1fr}.hero{text-align:center;padding:55px 18px}.hero h1{font-size:40px}.hero-art{font-size:100px}.grid10{grid-template-columns:repeat(2,1fr)}.person:last-child{grid-column:auto}.plans{grid-template-columns:1fr}.nav{gap:10px;font-size:11px}.top{flex-wrap:wrap}.test{margin-left:auto}.pillars{grid-template-columns:repeat(2,1fr)}}
+
+/* Mobile readability pass */
+@media(max-width:760px){
+  html{font-size:16px;scroll-padding-top:120px}
+  body{font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}
+  .top{padding:12px 16px;gap:10px;align-items:center}
+  .brand{font-size:21px}
+  .brand small{font-size:10px}
+  .nav{width:100%;gap:0;justify-content:space-between;overflow-x:auto;white-space:nowrap;padding:4px 0 7px;font-size:13px;scrollbar-width:none}
+  .nav a{flex:0 0 auto;padding:7px 9px}
+  .test{font-size:11px;padding:6px 10px}
+  .hero{padding:42px 18px}
+  .hero-in{gap:12px}
+  .hero h1{font-size:clamp(34px,9vw,42px);line-height:1.28;margin:14px 0}
+  .hero p{font-size:16px;line-height:1.9}
+  .hero-art{font-size:82px}
+  .section{padding:44px 16px}
+  .head{margin-bottom:23px}
+  .head h2{font-size:27px;line-height:1.35}
+  .head p{font-size:15px;line-height:1.8}
+  .kicker,.eyebrow{font-size:12px;letter-spacing:1.4px}
+  .grid10{gap:10px}
+  .person{padding:12px 9px;border-radius:17px}
+  .person b{font-size:16px}
+  .person small{font-size:12px}
+  .person p{font-size:13px;line-height:1.65;min-height:0;margin:7px 0 0}
+  .face.stem-art{height:132px}
+  .split-in{padding:34px 14px;gap:14px}
+  .panel{padding:19px 15px;border-radius:17px}
+  .panel h2{font-size:25px;line-height:1.4}
+  .desc{font-size:15px;line-height:1.85}
+  .field{margin:18px 0}
+  .field label{font-size:14px;line-height:1.5}
+  .field input,.field select,.account-form input{font-size:16px;min-height:48px;padding:12px}
+  .row2{gap:9px}
+  .hint{font-size:13px;line-height:1.8}
+  .check{font-size:14px;line-height:1.6;align-items:flex-start}
+  .check input{width:18px;height:18px;flex:0 0 auto;margin-top:2px}
+  .btn{font-size:15px;padding:14px 20px;min-height:48px}
+  .result{padding:16px}
+  .result h3{font-size:23px}
+  .result p{font-size:15px;line-height:1.9}
+  .pillar{padding:11px 7px}
+  .pillar small,.luck-card small{font-size:12px}
+  .pillar b,.luck-card b{font-size:23px}
+  .pill{font-size:12px;line-height:1.5}
+  .data{padding:8px}
+  .info-table{font-size:13px;min-width:360px}
+  .info-table th,.info-table td{padding:12px 8px}
+  .section-note{font-size:14px;line-height:1.8;padding:14px}
+  .character-card{grid-template-columns:1fr;gap:12px;padding:12px}
+  .mascot-stage{min-height:205px}
+  .character-copy{padding:12px 5px 8px}
+  .character-copy h3{font-size:23px}
+  .character-copy p{font-size:15px;line-height:1.9}
+  .character-tags .pill{font-size:12px}
+  .month-grid{grid-template-columns:1fr;gap:12px}
+  .month-card{padding:16px}
+  .month-top b{font-size:19px}
+  .month-card p{font-size:14px;line-height:1.9}
+  .month-date{font-size:12px!important}
+  .month-card .small-note{font-size:12px;line-height:1.75}
+  .premium{padding-bottom:30px}
+  .plans{grid-template-columns:1fr;gap:12px}
+  .plan{padding:20px}
+  .plan h3{font-size:23px}
+  .plan p,.plan ul{font-size:14px;line-height:1.9}
+  .price{font-size:28px}
+  .premium-result{padding:16px;margin-top:18px}
+  .premium-result h3{font-size:24px;line-height:1.4}
+  .premium-grid{grid-template-columns:1fr;gap:10px}
+  .premium-item{padding:16px}
+  .premium-item h4,.premium-item b{font-size:16px;line-height:1.55}
+  .premium-item p{font-size:14px;line-height:1.9}
+  .premium-item ul,.premium-item .detail-list li{font-size:14px;line-height:1.9}
+  .premium-item .small-note,.premium-item .subhead{font-size:13px;line-height:1.8}
+  .premium-chapter{font-size:15px;line-height:1.65;padding:14px}
+  .premium-item .metric{font-size:23px}
+  .simple-intro{padding:15px}
+  .simple-intro h4{font-size:18px}
+  .simple-intro p,.simple-point span,.simple-pillar-note p{font-size:14px;line-height:1.85}
+  .simple-points{grid-template-columns:1fr;gap:9px}
+  .simple-point{padding:14px}
+  .simple-point b{font-size:14px}
+  .account-modal{padding:12px}
+  .account-panel{padding:17px}
+  .account-panel h2{font-size:23px}
+  .account-form label{font-size:14px}
+  .account-status{font-size:14px;line-height:1.8}
+  footer{font-size:13px;padding:25px 16px;line-height:1.9}
+}
+@media(max-width:390px){
+  .top{padding-inline:12px}
+  .nav{font-size:12px}
+  .nav a{padding-inline:7px}
+  .section{padding-inline:12px}
+  .person b{font-size:15px}
+  .face.stem-art{height:118px}
+  .row2{grid-template-columns:1fr}
+  .panel{padding:17px 13px}
+  .hero h1{font-size:34px}
+}
+
 </style>
 </head>
 <body>
