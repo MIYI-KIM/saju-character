@@ -26,10 +26,10 @@
 .mascot-cheek.left{left:7px}.mascot-cheek.right{right:7px}
 .mascot-mouth{position:absolute;top:52px;width:12px;height:7px;border-bottom:2px solid #9b5d5b;border-radius:50%}
 .mascot-body{width:94px;height:58px;border:3px solid #493b3b;border-radius:48% 48% 22px 22px;background:var(--mascot-clothes);z-index:2;display:grid;place-items:center;color:#fff;font-size:22px}
-.mascot-accessory{position:absolute;top:0;right:5px;font-size:31px;z-index:4;filter:drop-shadow(0 2px 1px #fff)}
+.mascot-accessory{position:absolute;top:-7px;right:-7px;font-size:37px;z-index:4;filter:drop-shadow(0 3px 2px #fff);transform:rotate(9deg)}.mascot-stage{min-height:220px;background:radial-gradient(ellipse at 50% 80%,#ffffff70 0 20%,transparent 21%),radial-gradient(circle at 50% 30%,var(--mascot-glow),var(--mascot-bg))}.mascot{transform:scale(1.12);transform-origin:bottom center}.mascot-hair{box-shadow:inset 0 -7px #ffffff25,0 3px 0 #493b3b}.mascot-body{position:relative;overflow:visible;box-shadow:inset 0 6px #ffffff35}.mascot-body:before{content:'✦';position:absolute;left:10px;top:8px;color:#fff9;font-size:14px}.mascot-body:after{content:'✦';position:absolute;right:10px;top:8px;color:#fff9;font-size:14px}.character-card{border:1px solid #e9ddcc;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#fffdf9,#f6efe5);box-shadow:0 8px 24px #3c2b1710}.character-copy{padding:14px 16px 17px}.character-tags .pill{border-radius:999px;background:#f2eadf;padding:5px 9px;font-size:11px}
 .character-copy h3{margin:0 0 8px;color:var(--navy);font-size:22px}.character-copy p{margin:7px 0;font-size:13px;line-height:1.8}
 .character-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.premium-item h4{color:var(--navy);margin:0 0 8px}.premium-item ul{font-size:12px;line-height:1.9;padding-left:18px;color:#625a58}.premium-item .metric{font-size:25px;font-weight:900;color:var(--navy)}
+.month-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.month-card{background:#fff;border:1px solid #e9dfd1;border-radius:14px;padding:14px}.month-card p{font-size:12px;line-height:1.75;color:#655c59;margin:8px 0}.month-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.month-top b{font-size:17px;color:var(--navy)}.month-date{color:#887b70!important;font-size:11px!important}.month-card .small-note{font-size:10px;color:#8b8178}@media(max-width:680px){.month-grid{grid-template-columns:1fr}}.premium-item h4{color:var(--navy);margin:0 0 8px}.premium-item ul{font-size:12px;line-height:1.9;padding-left:18px;color:#625a58}.premium-item .metric{font-size:25px;font-weight:900;color:var(--navy)}
 .simple-intro{background:#fff;border:1px solid #eadfce;border-radius:14px;padding:16px;margin:12px 0}.simple-intro h4{margin:0 0 7px;color:var(--navy);font-size:16px}.simple-intro p{margin:5px 0;color:#645b59;line-height:1.85;font-size:13px}.simple-points{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.simple-point{background:#fff;border:1px solid #eee3d3;border-radius:12px;padding:12px}.simple-point b{display:block;color:var(--navy);font-size:12px;margin-bottom:5px}.simple-point span{font-size:12px;line-height:1.7;color:#6d6461}.simple-pillar-note{background:#f5eddf;border-radius:14px;padding:16px;margin-top:14px}.simple-pillar-note b{color:var(--navy)}.simple-pillar-note p{font-size:12px;line-height:1.7;color:#6d6461}.simple-pillar-note .btn{font-size:12px;padding:9px 15px}.premium-chapter{grid-column:1/-1;background:#f7f0e5;border:1px solid #e7d8c2;border-radius:12px;padding:13px 15px;color:var(--navy);font-weight:900;margin-top:5px}.premium-item .subhead{font-size:13px;color:#72583b;font-weight:900;margin:12px 0 5px}.premium-item p{margin:7px 0}.premium-item .small-note{font-size:11px;color:#95877b;line-height:1.7}.premium-item .detail-list{padding-left:18px;margin:7px 0}.premium-item .detail-list li{font-size:12px;line-height:1.9;color:#625a58}.premium-wide{grid-column:1/-1}.element-bars{display:grid;gap:9px;margin-top:12px}.element-bar{display:grid;grid-template-columns:32px 1fr 24px;gap:8px;align-items:center;font-size:12px}.element-track{height:9px;background:#f0ece5;border-radius:99px;overflow:hidden}.element-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#c69b62,#e5c99d)}
 @media(max-width:760px){.character-card{grid-template-columns:1fr}.mascot-stage{min-height:175px}.premium-grid{grid-template-columns:1fr}.premium-wide{grid-column:auto}}
 
@@ -214,6 +214,73 @@ function renderShinsal(r){
  return '<div class="premium-grid">'+items.map(x=>'<article class="shinsal-card"><h4>'+escapeHtml(x.name)+' · '+({year:'년주',month:'월주',day:'일주',hour:'시주'}[x.position])+'</h4><p><b>계산 근거</b> · '+escapeHtml(x.basis)+'</p><p>'+escapeHtml(x.meaning)+'</p><p><b>긍정적 활용</b> · '+escapeHtml(x.positive)+'</p><p><b>살펴볼 점</b> · '+escapeHtml(x.caution)+'</p></article>').join('')+'</div>';
 }
 
+const WUXING={갑:'목',을:'목',병:'화',정:'화',무:'토',기:'토',경:'금',신:'금',임:'수',계:'수'};
+const POLARITY={갑:1,을:0,병:1,정:0,무:1,기:0,경:1,신:0,임:1,계:0};
+const BRANCH_ELEMENT={자:'수',축:'토',인:'목',묘:'목',진:'토',사:'화',오:'화',미:'토',신:'금',유:'금',술:'토',해:'수'};
+const ELEMENTS=['목','화','토','금','수'];
+function tenGodFor(dayStem,targetStem){
+ const a=WUXING[dayStem],b=WUXING[targetStem],same=POLARITY[dayStem]===POLARITY[targetStem];
+ const ai=ELEMENTS.indexOf(a),bi=ELEMENTS.indexOf(b);
+ if(a===b)return same?'비견':'겁재';
+ if((ai+1)%5===bi)return same?'식신':'상관';
+ if((ai+2)%5===bi)return same?'편재':'정재';
+ if((bi+2)%5===ai)return same?'편관':'정관';
+ return same?'편인':'정인';
+}
+const YEARLY_MONTHS=[
+ {name:'1월',pillar:'辛丑',stem:'신',branch:'축',start:'1월 5일 23:10 전후',note:'1월 1일부터 소한 전까지는 전년의 자월 흐름이며, 소한 이후 축월로 넘어가.'},
+ {name:'2월',pillar:'壬寅',stem:'임',branch:'인',start:'2월 4일 10:46',note:'입춘부터 정미년의 인월이 시작돼.'},
+ {name:'3월',pillar:'癸卯',stem:'계',branch:'묘',start:'3월 6일 04:40',note:'경칩 절입부터 묘월로 전환돼.'},
+ {name:'4월',pillar:'甲辰',stem:'갑',branch:'진',start:'4월 5일 09:17',note:'청명 절입부터 진월이 시작돼.'},
+ {name:'5월',pillar:'乙巳',stem:'을',branch:'사',start:'5월 6일 02:25',note:'입하 절입부터 사월로 전환돼.'},
+ {name:'6월',pillar:'丙午',stem:'병',branch:'오',start:'6월 6일 06:26',note:'망종 절입부터 오월이 시작돼.'},
+ {name:'7월',pillar:'丁未',stem:'정',branch:'미',start:'7월 7일 16:37',note:'소서 절입부터 미월로 전환돼.'},
+ {name:'8월',pillar:'戊申',stem:'무',branch:'신',start:'8월 8일 02:27',note:'입추 절입부터 신월이 시작돼.'},
+ {name:'9월',pillar:'己酉',stem:'기',branch:'유',start:'9월 8일 05:28',note:'백로 절입부터 유월로 전환돼.'},
+ {name:'10월',pillar:'庚戌',stem:'경',branch:'술',start:'10월 8일 21:17',note:'한로 절입부터 술월이 시작돼.'},
+ {name:'11월',pillar:'辛亥',stem:'신',branch:'해',start:'11월 8일 00:39',note:'입동 절입부터 해월로 전환돼.'},
+ {name:'12월',pillar:'壬子',stem:'임',branch:'자',start:'12월 7일 17:38',note:'대설 절입부터 자월이 시작돼.'}
+];
+const CLASH={자:'오',오:'자',축:'미',미:'축',인:'신',신:'인',묘:'유',유:'묘',진:'술',술:'진',사:'해',해:'사'};
+function annualFortuneHTML(r,dayStem){
+ const annualGod=tenGodFor(dayStem,'정'), earthGod=tenGodFor(dayStem,'기');
+ const natalBranches=['year','month','day','hour'].map(k=>r[k]?.earthlyBranch).filter(Boolean);
+ const clashes=natalBranches.filter(b=>b==='축'||b==='자'||b==='인'||b==='묘'||b==='진'||b==='사'||b==='오'||b==='신'||b==='유'||b==='술'||b==='해'||b==='미').filter((b,i,a)=>a.indexOf(b)===i&&CLASH[b]==='축' /* placeholder */);
+ const hasWei=natalBranches.includes('축'),hasChou=natalBranches.includes('축'),hasZi=natalBranches.includes('자'),hasChouWei=natalBranches.includes('축');
+ const yearRelation=hasChou?'원국의 축(丑)과 세운의 미(未)가 축미충을 이루는지 살펴야 하는 해':'원국의 지지와 미(未)의 관계를 함께 살펴야 하는 해';
+ const stemMeaning={
+ 비견:'동료·경쟁·자기주도성이 부각되는 흐름. 협업에서는 역할과 책임을 분명히 하고 독자적인 판단도 균형 있게 가져가.',
+ 겁재:'경쟁과 지출 변수가 함께 커질 수 있는 상징. 공동 비용·금전 거래·무리한 약속은 조건을 확인하는 편이 좋아.',
+ 식신:'실력 발휘와 결과물 축적에 초점을 두기 좋은 흐름. 꾸준히 만든 것을 보여주고 생활 리듬을 유지해.',
+ 상관:'기존 방식의 개선과 표현 욕구가 커지는 흐름. 의견을 낼 때는 전달 방식과 조직 내 규칙을 함께 고려해.',
+ 편재:'외부 기회·활동 범위·변동성에 관심이 커지는 흐름. 기회는 검토하되 수익과 비용을 숫자로 확인해.',
+ 정재:'수입·지출·생활 기반을 정리하는 흐름. 고정 수입과 장기 계획, 계약 조건을 꼼꼼히 점검해.',
+ 편관:'책임·마감·경쟁처럼 긴장감 있는 과제가 강조되는 흐름. 무리하게 떠안지 말고 우선순위를 명확히 해.',
+ 정관:'직장 내 역할·평가·규칙·공식 절차를 정돈하는 흐름. 성실한 기록과 약속 이행이 중요해.',
+ 편인:'새로운 공부와 관점 전환, 혼자 깊이 파고드는 일이 강조되는 흐름. 생각에 머물지 말고 실행 가능한 단위로 나눠.',
+ 정인:'배움·문서·자격·도움과 보호의 상징이 부각되는 흐름. 준비한 것을 공식적인 성과로 연결해 봐.'
+ };
+ const branchMeaning={목:'새로운 계획과 성장, 관계의 확장을 의식해 볼 시기',화:'표현·활동·속도가 커지므로 과열과 소진을 함께 관리할 시기',토:'생활 기반·책임·정리와 현실적인 선택을 점검할 시기',금:'평가·정리·기준 세우기와 결과의 완성도를 높일 시기',수:'정보·이동·소통·유연한 대응을 활용할 시기'};
+ const areas=[
+ ['일·직업',annualGod==='정관'||annualGod==='편관'?'역할과 책임이 커지는 상황을 대비해 업무 범위와 성과 기록을 정리해.':annualGod==='식신'||annualGod==='상관'?'기술과 결과물을 드러내기 좋지만 말의 강도와 일정 관리를 함께 챙겨.':'새로운 기회와 협업을 검토하되 우선순위를 정하고 한 번에 너무 많은 일을 벌이지 않는 편이 좋아.'],
+ ['재물',annualGod==='정재'?'예산·저축·고정비를 재정비하고 장기적인 안정성을 우선해.':annualGod==='편재'||annualGod==='겁재'?'변동 지출과 공동 금전 문제를 특히 꼼꼼히 확인하고, 큰돈은 서두르지 말아야 해.':'수입 확대만큼 지출 관리가 중요해. 계획에 없는 소비와 무리한 투자를 경계해.'],
+ ['관계·애정','상대의 반응을 추측하기보다 원하는 바를 분명하게 말하고, 서로의 생활 리듬과 경계를 존중해.'],
+ ['건강·생활','운세로 건강 상태를 예측할 수는 없어. 일정이 바빠질수록 수면·식사·운동의 기본 리듬을 지키고 불편이 지속되면 진료를 받아.']
+ ];
+ const monthCards=YEARLY_MONTHS.map(m=>{
+  const god=tenGodFor(dayStem,m.stem), el=BRANCH_ELEMENT[m.branch];
+  const branchHit=natalBranches.some(b=>CLASH[b]===m.branch);
+  const clashText=branchHit?' 원국 지지와 충 관계가 있는지 확인되는 달이므로 일정 변경·관계 조율·계약은 여유를 두고 점검하는 방식으로 읽어.':'';
+  const monthFocus=stemMeaning[god];
+  return '<article class="month-card"><div class="month-top"><b>'+m.name+' · '+m.pillar+'</b><span class="pill">'+god+'</span></div><p class="month-date">절입 기준: '+m.start+'</p><p><b>핵심 흐름</b> · '+monthFocus+'</p><p><b>생활 포인트</b> · '+branchMeaning[el]+'.'+clashText+'</p><p class="small-note">'+m.note+'</p></article>';
+ }).join('');
+ return '<div class="premium-chapter">2027년 연간 흐름 · '+dayStem+'일간 기준</div>'+
+ '<div class="premium-item premium-wide"><h4>정미년(丁未年), 나에게 들어오는 십신</h4><div class="metric">천간 '+annualGod+' · 지지 본기 '+earthGod+'</div><p>당신의 일간 '+dayStem+'을 기준으로 2027년 천간 丁은 '+annualGod+', 지지 未의 본기 己는 '+earthGod+'로 읽어. 이는 전통 십신 대응 규칙에 따른 상징적 해석이며, 실제 강약과 길흉은 원국 전체·대운·합충형해를 함께 보아야 해.</p><p>'+stemMeaning[annualGod]+'</p><p>'+yearRelation+'.</p></div>'+
+ '<div class="premium-chapter">분야별 운세</div>'+areas.map(a=>'<div class="premium-item"><h4>'+a[0]+'</h4><p>'+a[1]+'</p></div>').join('')+
+ '<div class="premium-chapter">2027년 월별 운세 · 절기 기준</div><p class="hint">월운의 시작은 양력 매월 1일이 아니라 절입 시각이야. 월별 십신은 당신의 일간과 각 월 천간을 비교해 계산했어.</p><div class="month-grid">'+monthCards+'</div>'+
+ '<p class="small-note">주의: 현재 월별 해석은 월간 십신과 지지 오행을 중심으로 한 1차 개인화 리딩이야. 원국의 모든 합·충·형·파·해, 지장간, 대운과의 상호작용까지 반영한 최종 정밀 운세는 아니야. 특히 1월은 소한 전후로 월주가 달라져.</p>';
+}
+
 function openPremium(type){
  if(!TEST_MODE){alert('이 기능은 결제 후 이용할 수 있습니다.');return;}
  const r=lastResult?.r;
@@ -230,12 +297,7 @@ function openPremium(type){
   const tenGodHtml=renderTenGods(r.tenGods);
   const elementHtml=renderElementBars(counts);
   if(type==='year2027'){
-   $('premiumContent').innerHTML='<div class="premium-chapter">2027년 丁未년 · 테스트 미리보기</div>'+
-    '<div class="premium-item premium-wide"><h4>2027년의 기준 간지</h4><div class="metric">丁未 · 정미년</div><p>2027년은 전통 간지로 丁未년에 해당해. 실제 연운의 시작은 양력 1월 1일이 아니라 입춘 절입 기준으로 보는 방식이 일반적이야.</p><p class="small-note">현재는 기능 흐름 확인을 위한 초기 테스트 화면이야. 원국과 2027년의 십신·합충형해 및 월별 절기 계산을 모두 연결한 정식 개인 운세가 아니므로 구체적인 길흉이나 날짜를 단정하지 않아.</p></div>'+
-    '<div class="premium-item"><h4>일과 생활 리듬</h4><p>2027년에 이루고 싶은 일의 우선순위를 정하고, 한 번에 크게 바꾸기보다 분기별 실행 목표로 나눠 점검해 보세요.</p></div>'+
-    '<div class="premium-item"><h4>재정과 소비</h4><p>고정 지출과 저축 목표를 먼저 확인하고, 큰 지출은 필요성과 시기를 따져 결정하는 계획형 접근을 권해요.</p></div>'+
-    '<div class="premium-item"><h4>관계와 소통</h4><p>기대하는 바를 혼자 추측하기보다 말로 확인하고, 서로의 시간과 경계를 존중하는 데 초점을 맞춰 보세요.</p></div>'+
-    '<div class="premium-item"><h4>월별 운세</h4><p>절기 시각을 반영한 월운 계산 및 원국과의 관계 분석은 아직 연결 전이야. 정확한 계산 규칙을 붙인 뒤 제공할 예정이야.</p></div>';
+   $('premiumContent').innerHTML=annualFortuneHTML(r,stem);
   }else if(type==='full'){
    const pillarMeaning=[['년주','어린 시절의 환경과 뿌리, 바깥에서 보이는 첫인상을 살펴보는 자리'],['월주','사회생활의 방식과 성장 과정, 일하는 환경을 살펴보는 자리'],['일주','나 자신과 가까운 관계의 기본 성향을 살펴보는 자리'],['시주','내면의 바람과 장기적인 관심사, 후반의 삶을 상징적으로 살펴보는 자리']];
    const pillarDetail=pillars.map(([label,x],i)=>'<div class="premium-item"><b>'+label+' · '+escapeHtml(x.heavenlyStem)+escapeHtml(x.earthlyBranch)+'</b><p>'+pillarMeaning[i][1]+'</p><p class="small-note">이 기둥의 천간·지지: '+escapeHtml(x.heavenlyStem)+' / '+escapeHtml(x.earthlyBranch)+'. 세부 십신과 지장간은 아래 배치표를 함께 참고해.</p></div>').join('');
