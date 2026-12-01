@@ -275,7 +275,7 @@ function openPremium(type){
  $('premiumResult').style.display='block';
  $('premiumResult').scrollIntoView({behavior:'smooth',block:'start'});
 }
-document.querySelectorAll('[data-premium]').forEach(btn=>btn.addEventListener('click',()=>openPremium(btn.dataset.premium)));
+document.querySelectorAll('[data-premium]').forEach(btn=>btn.addEventListener('click',()=>{if(TEST_MODE)openPremium(btn.dataset.premium);else startPurchase(btn.dataset.premium);}));
 
 const SUPABASE_URL = "";
 const SUPABASE_ANON_KEY = "";
