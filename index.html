@@ -179,6 +179,26 @@ footer{background:#11172b;color:#d6c8ad;text-align:center;padding:30px;font-size
   .person p{font-size:13px}
 }
 
+/* Larger month reading cards and thumb-friendly date selectors */
+.birth-selects{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:10px}
+.birth-selects select{width:100%;min-width:0;min-height:54px;padding:12px 10px;border:1px solid #d9cbb7;border-radius:12px;background:#fff;font-size:17px;color:var(--ink)}
+.month-grid{grid-template-columns:1fr;gap:18px}
+.month-card{padding:24px 22px;border-radius:18px;min-height:220px}
+.month-top b{font-size:23px}
+.month-card p{font-size:16px;line-height:2;margin:12px 0}
+.month-date{font-size:14px!important}
+.month-card .small-note{font-size:14px;line-height:1.8}
+@media(max-width:760px){
+ .birth-selects{grid-template-columns:1.35fr 1fr 1fr;gap:8px}
+ .birth-selects select{min-height:60px;font-size:18px;padding:12px 7px}
+ .month-grid{grid-template-columns:1fr;gap:18px}
+ .month-card{padding:25px 20px;min-height:250px;border-radius:20px}
+ .month-top{align-items:flex-start;gap:10px;flex-wrap:wrap}
+ .month-top b{font-size:25px}
+ .month-card p{font-size:17px;line-height:2.05;margin:14px 0}
+ .month-date{font-size:14px!important}
+ .month-card .small-note{font-size:14px;line-height:1.9}
+}
 </style>
 </head>
 <body>
@@ -200,7 +220,7 @@ footer{background:#11172b;color:#d6c8ad;text-align:center;padding:30px;font-size
 <div class="split" id="analysis"><div class="split-in"><section class="panel"><div class="kicker">FOUR PILLARS CALCULATOR</div><h2>나의 사주 · 캐릭터 찾기</h2><p class="desc">만세력 계산 라이브러리로 연주·월주·일주·시주를 계산합니다. 음력 윤달과 자시 기준도 선택할 수 있어요.</p>
 <form id="sajuForm">
 <div class="field"><label for="nickname">이름 또는 닉네임 (선택)</label><input id="nickname" placeholder="예: 햇살이"></div>
-<div class="field"><label for="birth">생년월일</label><input id="birth" type="date" required min="1800-01-01" max="2300-12-31"></div>
+<div class="field"><label>생년월일</label><div class="birth-selects" aria-label="생년월일 선택"><select id="birthYear" aria-label="태어난 해" required><option value="">연도</option></select><select id="birthMonth" aria-label="태어난 달" required><option value="">월</option></select><select id="birthDay" aria-label="태어난 날" required><option value="">일</option></select></div><input id="birth" type="hidden"><p class="hint">연도·월·일을 각각 선택하면 돼. 날짜는 사주 계산과 저장에 함께 사용돼.</p></div>
 <div class="field"><label>달력</label><select id="calendar"><option value="solar">양력</option><option value="lunar">음력</option></select></div>
 <label class="check"><input type="checkbox" id="leapMonth"> 음력 윤달 (음력 선택 시에만 체크)</label>
 <div class="field"><label>태어난 시간</label><div class="row2"><select id="birthPeriod" aria-label="오전 또는 오후"><option value="AM">오전</option><option value="PM">오후</option></select><select id="birthHour" aria-label="시"><option value="12">12시</option><option value="1">1시</option><option value="2">2시</option><option value="3">3시</option><option value="4">4시</option><option value="5">5시</option><option value="6">6시</option><option value="7">7시</option><option value="8">8시</option><option value="9">9시</option><option value="10">10시</option><option value="11">11시</option></select></div><div class="field" style="margin:8px 0 0"><label for="birthMinute">분</label><input id="birthMinute" type="number" min="0" max="59" step="1" value="0"></div><label class="check" style="margin-top:12px"><input type="checkbox" id="timeUnknown"> 태어난 시간 모름</label><p class="hint">오전·오후를 선택하고 시·분을 입력해 주세요. 시간을 모르면 체크할 수 있지만, 시주와 시간에 따른 세부 해석은 확정할 수 없어요.</p></div>
@@ -258,6 +278,22 @@ const STEM_PROFILE = {
 };
 
 const $ = id => document.getElementById(id);
+(function setupBirthSelectors(){
+ const year=$('birthYear'),month=$('birthMonth'),day=$('birthDay'),hidden=$('birth');
+ const currentYear=new Date().getFullYear();
+ for(let y=currentYear;y>=1800;y--){const o=document.createElement('option');o.value=String(y);o.textContent=y+'년';year.appendChild(o);}
+ for(let m=1;m<=12;m++){const o=document.createElement('option');o.value=String(m).padStart(2,'0');o.textContent=m+'월';month.appendChild(o);}
+ function refreshDays(){
+  const y=Number(year.value),m=Number(month.value),previous=day.value;
+  day.innerHTML='<option value="">일</option>';
+  const max=y&&m?new Date(y,m,0).getDate():31;
+  for(let d=1;d<=max;d++){const o=document.createElement('option');o.value=String(d).padStart(2,'0');o.textContent=d+'일';day.appendChild(o);}
+  if(Number(previous)<=max&&previous)day.value=previous;
+  sync();
+ }
+ function sync(){hidden.value=year.value&&month.value&&day.value?year.value+'-'+month.value+'-'+day.value:'';}
+ year.addEventListener('change',refreshDays);month.addEventListener('change',refreshDays);day.addEventListener('change',sync);
+})();
 let lastResult = null;
 $('trueSolar').addEventListener('change',()=>{$('longitudeField').hidden=!$('trueSolar').checked;});
 $('calendar').addEventListener('change',()=>{$('leapMonth').disabled=$('calendar').value!=='lunar';});
@@ -545,7 +581,27 @@ function updateMemberView(){$('memberDashboard').hidden=!currentUser;$('memberDa
 $('signupForm').addEventListener('submit',async e=>{e.preventDefault();if(!supabaseClient){$('accountStatus').textContent='Supabase 설정 전이야. 프로젝트 URL과 anon key 연결 후 실제 가입을 활성화할 수 있어.';return;}const {data,error}=await supabaseClient.auth.signUp({email:$('signupEmail').value,password:$('signupPassword').value});$('accountStatus').textContent=error?'가입 오류: '+error.message:(data.session?'가입 및 로그인 완료':'가입 요청 완료. 이메일 인증 안내를 확인해 주세요.');});
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!supabaseClient){$('accountStatus').textContent='Supabase 설정 전이야. 프로젝트 URL과 anon key 연결 후 로그인할 수 있어.';return;}const {error}=await supabaseClient.auth.signInWithPassword({email:$('loginEmail').value,password:$('loginPassword').value});$('accountStatus').textContent=error?'로그인 오류: '+error.message:'로그인 요청 완료.';});
 $('logoutButton').addEventListener('click',async()=>{if(supabaseClient)await supabaseClient.auth.signOut();});
-$('saveBirthButton').addEventListener('click',async()=>{if(!currentUser||!supabaseClient){$('accountStatus').textContent='사주 정보를 저장하려면 Supabase 회원가입·로그인이 먼저 연결되어야 해.';return;}if(!lastResult){$('accountStatus').textContent='먼저 사주 원국을 계산해 주세요.';return;}const payload={user_id:currentUser.id,nickname:$('nickname').value.trim(),birth_input:$('birth').value,birth_time:lastResult.timeUnknown?'unknown':String((Number($('birthHour').value)%12)+($('birthPeriod').value==='PM'?12:0)).padStart(2,'0')+':'+String(Number($('birthMinute').value)).padStart(2,'0'),calendar:$('calendar').value,gender:$('gender').value,chart:lastResult.obj,updated_at:new Date().toISOString()};const {error}=await supabaseClient.from('saju_profiles').upsert(payload,{onConflict:'user_id'});$('accountStatus').textContent=error?'저장 오류: '+error.message:'내 사주 정보가 계정에 저장됐어.';});
+$('saveBirthButton').addEventListener('click',async()=>{
+ const button=$('saveBirthButton');
+ if(!supabaseClient||!currentUser){$('accountStatus').textContent='저장하려면 먼저 로그인해 주세요. 로그인 상태가 아니라면 회원가입 후 이메일 인증을 완료해 주세요.';return;}
+ if(!lastResult){$('accountStatus').textContent='저장할 사주가 없어. 먼저 생년월일을 선택하고 사주 원국 계산을 완료해 주세요.';return;}
+ if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test($('birth').value)){ $('accountStatus').textContent='생년월일을 다시 선택해 주세요.';return; }
+ const oldText=button.textContent;button.disabled=true;button.textContent='저장 확인 중…';
+ $('accountStatus').textContent='내 사주 정보를 계정에 저장하고 있어요. 잠시만 기다려 주세요.';
+ try{
+  const hour=lastResult.timeUnknown?'unknown':String((Number($('birthHour').value)%12)+($('birthPeriod').value==='PM'?12:0)).padStart(2,'0')+':'+String(Number($('birthMinute').value)).padStart(2,'0');
+  const safeChart=JSON.parse(JSON.stringify(lastResult.obj));
+  const payload={user_id:currentUser.id,nickname:$('nickname').value.trim()||null,birth_input:$('birth').value,birth_time:hour,calendar:$('calendar').value,gender:$('gender').value,chart:safeChart,updated_at:new Date().toISOString()};
+  const {data,error}=await supabaseClient.from('saju_profiles').upsert(payload,{onConflict:'user_id'}).select('user_id,updated_at').single();
+  if(error)throw error;
+  if(!data||data.user_id!==currentUser.id)throw new Error('저장 확인 응답이 올바르지 않습니다.');
+  $('accountStatus').textContent='저장 완료! 내 사주 정보가 계정에 저장됐고, 서버 응답으로 저장 여부까지 확인했어.';
+ }catch(err){
+  console.error('사주 저장 오류:',err);
+  const message=err?.message||String(err);
+  $('accountStatus').textContent='저장 실패: '+message+' · 이 문구를 그대로 보내주면 권한 문제인지, 테이블/필드 문제인지 확인할 수 있어.';
+ }finally{button.disabled=false;button.textContent=oldText;}
+});
 async function startPurchase(productCode){if(TEST_MODE){alert('테스트 모드: 실제 결제 없이 기능을 확인합니다.');return;}if(!currentUser){alert('구매 전 로그인이 필요합니다.');return;}if(!PAYMENT_API_URL){alert('결제 서버 주소가 아직 설정되지 않았습니다.');return;}const session=(await supabaseClient.auth.getSession()).data.session;const response=await fetch(PAYMENT_API_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({productCode})});if(!response.ok){alert('결제 요청에 실패했습니다.');return;}const data=await response.json();if(data.checkoutUrl)location.href=data.checkoutUrl;}
 renderStemGallery();
 initAccount();
