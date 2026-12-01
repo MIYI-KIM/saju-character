@@ -423,11 +423,57 @@ function renderTenGods(chart){
  rows.forEach(row=>{html+='<tr><th>'+rowLabels[row]+'</th>'+Object.keys(labels).map(k=>'<td>'+escapeHtml(chart[k][row])+'</td>').join('')+'</tr>';});
  return html+'</tbody></table><p class="hint">지지 십신은 각 지지의 지장간 중 본기를 기준으로 산출한 값입니다.</p>';
 }
+function getLuckPillar(p){
+ const raw=p?.pillar||p?.ganji||p||{};
+ const stem=raw.heavenlyStem||raw.stem||p?.heavenlyStem||'';
+ const branch=raw.earthlyBranch||raw.branch||p?.earthlyBranch||'';
+ const korean=p?.korean||(stem&&branch?stem+branch:'간지 정보 확인 중');
+ return {age:Number(p?.age??p?.startAge??0),stem,branch,korean};
+}
+const TEN_GOD_GUIDE={
+ 비견:{theme:'나만의 기준과 협력',good:'내가 주도권을 잡고 동료와 함께 움직일 기회',tip:'혼자 다 해내려 하기보다 역할을 나누고 의견을 주고받아 봐.'},
+ 겁재:{theme:'도전과 관계의 경계',good:'새로운 사람·일에 도전하며 활동 반경을 넓히는 흐름',tip:'돈이나 공동 책임은 친한 사이일수록 조건을 분명히 정해 둬.'},
+ 식신:{theme:'꾸준한 실력과 표현',good:'배운 것을 결과물로 만들고 생활의 즐거움을 키우는 흐름',tip:'작은 결과물을 꾸준히 완성하는 루틴을 만들어 봐.'},
+ 상관:{theme:'아이디어와 변화',good:'새로운 방식으로 표현하고 불편한 점을 개선하는 흐름',tip:'하고 싶은 말을 전하기 전에 상대가 받아들일 표현인지 한 번 다듬어 봐.'},
+ 정재:{theme:'생활의 안정과 관리',good:'수입·지출·일정을 차근차근 정리하고 기반을 다지는 흐름',tip:'자동 저축이나 월간 예산처럼 오래 유지할 수 있는 기준을 하나 정해 봐.'},
+ 편재:{theme:'기회와 활동 범위',good:'사람과 경험을 통해 새로운 기회를 살펴보는 흐름',tip:'새로운 제안은 반갑게 보되 비용·시간·계약 조건을 확인한 뒤 결정해.'},
+ 정관:{theme:'책임과 신뢰',good:'맡은 일을 정돈하고 신뢰를 쌓아 가는 흐름',tip:'완벽하게 하려 하기보다 우선순위를 정하고 적절한 시점에 도움을 요청해.'},
+ 편관:{theme:'도전과 결단',good:'어려운 과제를 다루며 실전 감각을 키우는 흐름',tip:'속도만큼 회복도 중요해. 큰 일을 작은 단계로 나누고 쉬는 시간을 확보해.'},
+ 정인:{theme:'배움과 든든한 기반',good:'공부·자격·기록·도움을 통해 내실을 다지는 흐름',tip:'배운 내용을 메모에만 두지 말고 작은 실천으로 옮겨 봐.'},
+ 편인:{theme:'탐구와 새로운 관점',good:'관심 분야를 깊게 파고들고 독창적인 해법을 찾는 흐름',tip:'생각이 길어질 때는 마감 시간을 정하고 작게라도 실행해 봐.'}
+};
+function decadeDescription(dayStem,p){
+ const god=p.stem?tenGodFor(dayStem,p.stem):'';
+ const guide=TEN_GOD_GUIDE[god]||{theme:'새로운 경험과 방향 정리',good:'지금까지의 경험을 바탕으로 다음 단계를 준비하는 흐름',tip:'중요한 선택은 정보를 충분히 모으고 나에게 맞는 속도로 진행해.'};
+ const element=p.stem?(WUXING[p.stem]||''): '';
+ return {god,guide,element};
+}
+function renderFreeLuck(r,options){
+ const luck=r?.luckPillars;
+ if(!luck||!Array.isArray(luck.pillars)||!luck.pillars.length){
+  return '<section class="free-luck"><h4>내 인생의 큰 흐름 · 대운</h4><p class="free-luck-intro">계산 엔진에서 대운 정보가 확인되지 않았어요. 출생 정보와 성별 입력을 확인해 주세요.</p></section>';
+ }
+ const dayStem=r.day.heavenlyStem;
+ const pillars=luck.pillars.map(getLuckPillar);
+ const currentAge=options?.year?new Date().getFullYear()-Number(options.year)+1:null;
+ const cards=pillars.map((p,i)=>{
+  const next=pillars[i+1],end=next?.age?next.age-1:'이후';
+  const info=decadeDescription(dayStem,p);
+  const ageLabel=p.age?(p.age+'세부터 '+end+(typeof end==='number'?'세까지':'') ):'시작 나이 확인 중';
+  const active=currentAge&&p.age&&currentAge>=p.age&&(!next?.age||currentAge<next.age);
+  return '<article class="luck-flow-card '+(active?'luck-current':'')+'"><span class="age">'+ageLabel+(active?' · 현재 나이 구간':'' )+'</span><strong>'+escapeHtml(p.korean)+'</strong><span class="theme">'+(info.god?escapeHtml(info.god)+' · ':'')+escapeHtml(info.guide.theme)+'</span><p>'+escapeHtml(info.guide.good)+'</p><p><b>생활 팁</b> · '+escapeHtml(info.guide.tip)+'</p></article>';
+ }).join('');
+ return '<section class="free-luck"><div class="eyebrow">YOUR LIFE RHYTHM</div><h4>내 인생의 큰 흐름 · 대운</h4><p class="free-luck-intro">대운은 약 10년 단위로 살펴보는 인생의 큰 배경이야. 아래 간지는 계산된 대운 순서이고, 각 시기의 키워드는 일간과 대운 천간의 십신을 바탕으로 쉽게 풀어 썼어.</p><p class="tip-card"><b>대운을 읽는 작은 기준</b><span>좋은 운·나쁜 운으로 단정하기보다, 그 시기에 어떤 주제를 키우고 어떤 습관을 챙기면 좋을지 참고해 봐.</span></p><div class="luck-flow">'+cards+'</div><p class="small-note">대운 시작 나이와 순행·역행은 입력한 성별 및 만세력 계산 기준에 따라 표시돼. 현재 나이 표시는 출생 연도 기준의 참고값이며, 대운의 실제 작용은 원국 전체와 세운을 함께 살펴야 해.</p></section>';
+}
 function renderLuck(luck){
- if(!luck)return '<p>대운 정보가 없습니다. 성별 입력 여부를 확인해 주세요.</p>';
+ if(!luck)return '<p>대운 정보가 없습니다. 출생 정보를 확인해 주세요.</p>';
  const direction=luck.forward?'순행':'역행';
- const start='대운 시작 나이 '+luck.startAge+'세 · 세부 환산 '+luck.startYears+'년 '+luck.startMonths+'개월 '+luck.startDays+'일';
- const cards=(luck.pillars||[]).map(p=>'<div class="luck-card"><small>'+p.age+'세부터</small><b>'+escapeHtml(p.korean)+'</b><small>대운</small></div>').join('');
+ const start='대운 시작 '+luck.startAge+'세 · '+luck.startYears+'년 '+luck.startMonths+'개월 '+luck.startDays+'일';
+ const pillars=(luck.pillars||[]).map(getLuckPillar);
+ const cards=pillars.map((p,i)=>{
+  const next=pillars[i+1],end=next?.age?next.age-1:'이후';
+  return '<div class="luck-card"><small>'+p.age+'세부터 '+end+(typeof end==='number'?'세까지':'')+'</small><b>'+escapeHtml(p.korean)+'</b><small>대운</small></div>';
+ }).join('');
  return '<span class="pill">'+direction+'</span><p class="hint">'+start+'</p><div class="luck-grid">'+cards+'</div>';
 }
 function stemArtSvg(stem){
@@ -520,7 +566,11 @@ function showResult(r,nickname,options){
  $('resultTitle').textContent=(nickname||'나의')+' 사주 소개';
  const dayStem=r.day.heavenlyStem, char=STEM_CHARACTER[dayStem], profile=STEM_PROFILE[dayStem];
  $('character').innerHTML=renderCharacter(dayStem,r.day.earthlyBranch);
- $('elementInfo').innerHTML='<div class="simple-intro"><h4>나를 설명하는 한 문장</h4><p>'+profile.core+'</p><p>'+profile.strength+'라는 장점을 살리고, '+profile.caution+'라는 점을 기억하면 좋아.</p></div><div class="simple-points"><div class="simple-point"><b>타고난 강점</b><span>'+profile.strength+'</span></div><div class="simple-point"><b>성장 포인트</b><span>'+profile.caution+'</span></div><div class="simple-point"><b>잘 어울리는 방향</b><span>'+profile.work+'</span></div></div>';
+ $('elementInfo').innerHTML=
+  '<div class="reading-lead"><div class="eyebrow">YOUR NATURAL CHARACTER</div><h4>'+escapeHtml(profile.name)+'처럼, 나만의 방식으로 자라는 사람</h4><p>'+escapeHtml(profile.core)+' <span class="reading-highlight">'+escapeHtml(profile.strength)+'</span>라는 장점을 살리면 좋아. '+escapeHtml(profile.caution)+'라는 점은 조금씩 균형을 맞춰 가면 돼.</p></div>'+
+  '<div class="simple-points"><div class="simple-point"><b>타고난 강점</b><span>'+escapeHtml(profile.strength)+'</span></div><div class="simple-point"><b>성장 포인트</b><span>'+escapeHtml(profile.caution)+'</span></div><div class="simple-point"><b>잘 어울리는 방향</b><span>'+escapeHtml(profile.work)+'</span></div></div>'+
+  '<div class="tip-card"><b>오늘부터 해볼 수 있는 작은 개운 팁</b><p>'+escapeHtml(profile.rest)+' 이번 주에는 이 중 하나를 일정에 넣어 꾸준히 실천해 봐. 운을 보장하는 비법이 아니라, 내 생활의 리듬을 정돈하는 작은 습관이야.</p></div>';
+ $('freeLuck').innerHTML=renderFreeLuck(r,options);
  $('result').style.display='block';
  lastResult={r,obj,hanja,options,char,timeUnknown:!!options?.timeUnknown};
 }
@@ -574,7 +624,7 @@ function calculateShinsal(r){
 }
 function renderShinsal(r){
  const items=calculateShinsal(r);if(!items.length)return '<p>현재 구현한 네 가지 기준에서 표시 조건에 맞는 신살이 확인되지 않았어. 모든 신살이 없다는 뜻은 아니야.</p>';
- return '<div class="premium-grid">'+items.map(x=>'<article class="shinsal-card"><h4>'+escapeHtml(x.name)+' · '+({year:'년주',month:'월주',day:'일주',hour:'시주'}[x.position])+'</h4><p><b>계산 근거</b> · '+escapeHtml(x.basis)+'</p><p>'+escapeHtml(x.meaning)+'</p><p><b>긍정적 활용</b> · '+escapeHtml(x.positive)+'</p><p><b>살펴볼 점</b> · '+escapeHtml(x.caution)+'</p></article>').join('')+'</div>';
+ return '<div class="premium-grid">'+items.map(x=>'<article class="shinsal-card"><h4>'+escapeHtml(x.name)+' · '+({year:'년주',month:'월주',day:'일주',hour:'시주'}[x.position])+'</h4><p><b>어떤 자리에서 보이나요?</b> · '+escapeHtml(x.basis)+'</p><p>'+escapeHtml(x.meaning)+'</p><p><b>긍정적 활용</b> · '+escapeHtml(x.positive)+'</p><p><b>살펴볼 점</b> · '+escapeHtml(x.caution)+'</p></article>').join('')+'</div>';
 }
 
 const WUXING={갑:'목',을:'목',병:'화',정:'화',무:'토',기:'토',경:'금',신:'금',임:'수',계:'수'};
@@ -660,10 +710,23 @@ function annualFortuneHTML(r,dayStem){
  '<p class="small-note">해석 범위: 현재 월운은 십신·지지 오행·네 지지와의 기본 관계를 반영한 규칙 기반 1차 리딩이야. 지장간 전체, 대운과 세운의 중첩, 합화 성립, 신강·신약 및 용신 판단은 아직 반영하지 않았어. 1월은 소한 전후로 월주가 나뉘며, 입춘 전은 전년도 월주 체계에 속해.</p>';
 }
 
+function amuletWallpaperSVG(stem,nickname){
+ const p=STEM_PROFILE[stem]||STEM_PROFILE['갑'];
+ const hanja={갑:'甲',을:'乙',병:'丙',정:'丁',무:'戊',기:'己',경:'庚',신:'辛',임:'壬',계:'癸'}[stem]||'五行';
+ const mascot=stemArtSvg(stem).replace('<svg viewBox="0 0 180 180"','<svg x="360" y="420" width="360" height="360" viewBox="0 0 180 180"');
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" role="img" aria-label="개인 사주 배경화면"><defs><linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+p.bg+'"/><stop offset="1" stop-color="'+p.glow+'"/></linearGradient><radialGradient id="halo"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#wall)"/><circle cx="540" cy="700" r="450" fill="url(#halo)"/><circle cx="540" cy="700" r="390" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><circle cx="540" cy="700" r="330" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-dasharray="5 18"/><path d="M140 350 Q540 120 940 350 M140 1100 Q540 1340 940 1100" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3"/><text x="540" y="250" text-anchor="middle" font-size="34" letter-spacing="12" fill="#51434a" opacity=".75">MY PERSONAL UNIVERSE</text><text x="540" y="365" text-anchor="middle" font-size="110" font-family="serif" fill="#51434a" opacity=".72">'+hanja+'</text>'+mascot+'<text x="540" y="1280" text-anchor="middle" font-size="56" font-family="sans-serif" font-weight="700" fill="#51434a">'+escapeHtml(nickname)+'</text><text x="540" y="1370" text-anchor="middle" font-size="38" font-family="sans-serif" fill="#51434a">'+escapeHtml(stem)+'일간 · '+escapeHtml(p.name)+'</text><text x="540" y="1510" text-anchor="middle" font-size="32" font-family="sans-serif" fill="#51434a" opacity=".9">나의 속도로, 나의 빛으로</text><text x="540" y="1770" text-anchor="middle" font-size="24" letter-spacing="7" fill="#51434a" opacity=".65">SAJU CHARACTER · FIVE ELEMENTS</text></svg>';
+}
+function downloadAmuletWallpaper(stem,nickname){
+ const svg=amuletWallpaperSVG(stem,nickname);
+ const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='my-saju-wallpaper-'+stem+'.svg';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
 function openPremium(type){
  if(!TEST_MODE){alert('이 기능은 결제 후 이용할 수 있습니다.');return;}
  const r=lastResult?.r;
- const titles={full:'나의 사주 깊이보기',luck:'대운 참고 정보',character:'나만의 캐릭터 스튜디오',year2027:'2027년 신년운세'};
+ const titles={full:'나의 사주 깊이보기',luck:'대운 참고 정보',character:'나만의 캐릭터 스튜디오',year2027:'2027년 신년운세',amulet:'나만의 액운막이 배경화면'};
  $('premiumTitle').textContent=titles[type];
  if(!r){
   $('premiumContent').innerHTML='<div class="premium-item premium-wide"><b>먼저 사주 원국을 계산해 주세요.</b><p>생년월일과 출생 시각을 입력하고 계산하면 실제 결과를 바탕으로 상세 리포트를 구성해 드려요.</p></div>';
@@ -710,6 +773,10 @@ function openPremium(type){
     '<div class="premium-item premium-wide"><h4>③ 대운을 읽는 방법</h4><p>각 대운은 해당 시기에 들어오는 천간·지지의 오행과 원국의 관계를 함께 살펴 해석해. 한 글자만 보고 좋고 나쁨을 정하지 않고, 원국 전체와 실제 환경을 함께 고려해야 해.</p><p>현재 화면은 계산 엔진이 제공한 대운 간지와 시작 정보를 표시하고 있어. 대운별 십신·합충형해와 상세 길흉 점수는 아직 독립 검증 규칙이 연결되지 않아 임의로 만들지 않았어.</p></div>'+
     '<div class="premium-item"><h4>④ 세운</h4><p>연도별 간지는 절기 기준으로 별도 산출해야 해. 아직 이 사이트에는 세운 엔진이 연결되지 않았으므로 실제 계산된 값이 아닌 운세 문장을 표시하지 않아.</p></div>'+
     '<div class="premium-item"><h4>⑤ 월운</h4><p>월운은 매월 초하루가 아니라 절입 시각을 기준으로 월주가 바뀌어. 절기 시각과 해당 연도의 월간 배정 규칙을 연결한 뒤 제공할 예정이야.</p></div>';
+  }else if(type==='amulet'){
+   const titleName=lastResult?.options?.nickname||$('nickname').value.trim()||'나의 작은 우주';
+   $('premiumContent').innerHTML='<div class="premium-item premium-wide"><h4>내 일간의 상징을 담은 디지털 부적</h4><div class="amulet-preview"><div class="amulet-phone">'+amuletWallpaperSVG(stem,titleName)+'</div><div><p>나의 중심 기질인 <b>'+escapeHtml(stem)+'일간 · '+escapeHtml(p.name)+'</b>의 색과 상징을 담은 세로형 배경화면 샘플이야.</p><p>전통적인 길상 문양을 현대적인 감성으로 풀어, 매일 휴대폰을 볼 때 나만의 다짐과 좋은 생활 습관을 떠올릴 수 있도록 구성했어.</p><p class="small-note">부적이 액운을 실제로 막거나 미래를 바꾼다고 보장하지는 않아. 자기 다짐을 담은 개인화 디지털 굿즈로 기획 중이야.</p><div class="amulet-actions"><button class="btn" type="button" id="downloadAmulet">샘플 배경화면 저장</button></div></div></div><p class="tip-card"><b>정식 상품 안내</b><span>개인 사주 컬러·일간 상징·이름 문구를 반영한 고해상도 버전을 유료 디지털 굿즈로 판매할 수 있도록 상품 구성을 준비할 수 있어. 현재 사이트는 결제와 주문 시스템이 연결되지 않은 테스트 상태야.</span></p></div>';
+   setTimeout(()=>{const b=$('downloadAmulet');if(b)b.addEventListener('click',()=>downloadAmuletWallpaper(stem,titleName));},0);
   }else{
    $('premiumContent').innerHTML=
     '<div class="premium-item premium-wide">'+renderCharacter(stem,r.day.earthlyBranch)+'</div>'+
@@ -726,6 +793,52 @@ function openPremium(type){
  $('premiumResult').style.display='block';
  $('premiumResult').scrollIntoView({behavior:'smooth',block:'start'});
 }
+function elementRelationship(a,b){
+ const ai=ELEMENTS.indexOf(a),bi=ELEMENTS.indexOf(b);
+ if(ai<0||bi<0)return '두 사람의 오행 관계를 살펴보는 중이야.';
+ if(a===b)return '비슷한 결을 가진 조합이야. 서로를 이해하기 쉽지만, 고집이 겹치지 않도록 대화의 여지를 남겨 둬.';
+ if((ai+1)%5===bi)return '내 기운이 상대의 기운을 북돋는 상생 관계로 볼 수 있어. 응원과 배려가 자연스럽게 오갈 수 있도록 서로의 필요를 말해 봐.';
+ if((bi+1)%5===ai)return '상대의 기운이 나를 북돋는 상생 관계로 볼 수 있어. 고마움을 표현하고 한쪽에 기대기보다 서로 힘을 보태는 균형이 좋아.';
+ if((ai+2)%5===bi)return '서로 다른 기준이 자극이 되는 관계야. 역할과 기대를 분명히 하면 함께 성장하는 계기로 만들 수 있어.';
+ return '서로의 방식이 다르게 느껴질 수 있어. 다름을 고치려 하기보다 각자 편한 속도와 표현 방식을 확인해 봐.';
+}
+function compatibilityHTML(own,other,label){
+ const a=own.day.heavenlyStem,b=other.day.heavenlyStem;
+ const ap=STEM_PROFILE[a]||STEM_PROFILE['갑'],bp=STEM_PROFILE[b]||STEM_PROFILE['갑'];
+ const relation=branchRelations(own.day.earthlyBranch,other.day.earthlyBranch);
+ const relationText=relation.includes('육합')?'두 사람의 일지 사이에 전통적으로 조화와 결속을 상징하는 육합 관계가 보여. 서로의 생활 리듬을 맞추면 안정감을 키우는 데 도움이 될 수 있어.':
+ relation.includes('충')?'두 사람의 일지 사이에 충 관계가 있어. 반드시 나쁘다는 뜻은 아니고, 생활 방식이나 반응 속도가 다르게 나타날 수 있으니 중요한 일은 미리 조율하는 게 좋아.':
+ relation.includes('형')?'두 사람의 일지 사이에 형 관계가 있어. 사소한 오해가 쌓이지 않도록 불편한 점을 차분히 말하고 약속을 구체적으로 정해 봐.':
+ relation.includes('해')?'두 사람의 일지 사이에 해 관계가 있어. 말하지 않은 기대가 오해가 되지 않도록 마음을 추측하기보다 직접 확인하는 대화가 중요해.':
+ relation.includes('같은 지지 반복')?'두 사람의 일지가 같은 글자야. 익숙함과 공감대가 생기기 쉽지만, 비슷한 반응이 반복될 때는 한 걸음 물러서서 바라봐.':
+ '두 사람의 일지에서 대표적인 충·합·형·해 관계가 바로 확인되지는 않았어. 이것만으로 궁합이 좋거나 나쁘다고 단정하지 않고 다른 요소와 함께 살펴봐.';
+ const name=escapeHtml(label||'상대방');
+ return '<div class="compatibility-score"><div class="score-label">YOUR TWO-PERSON READING</div><h3>서로 다른 두 기질이 만났어요</h3><p>나의 '+escapeHtml(a)+'일간('+escapeHtml(ap.name)+')과 '+name+'의 '+escapeHtml(b)+'일간('+escapeHtml(bp.name)+')을 중심으로 살펴본 궁합이야.</p></div>'+
+ '<div class="compatibility-grid"><article class="compatibility-card"><h4>나의 관계 기질</h4><p>'+escapeHtml(ap.core)+' 강점은 '+escapeHtml(ap.strength)+'이야.</p></article><article class="compatibility-card"><h4>'+name+'의 관계 기질</h4><p>'+escapeHtml(bp.core)+' 강점은 '+escapeHtml(bp.strength)+'이야.</p></article>'+
+ '<article class="compatibility-card"><h4>서로에게 힘이 되는 부분</h4><p>'+escapeHtml(elementRelationship(WUXING[a],WUXING[b]))+'</p></article><article class="compatibility-card"><h4>함께 조율하면 좋은 부분</h4><p>'+escapeHtml(relationText)+' '+escapeHtml(ap.caution)+' '+escapeHtml(bp.caution)+'</p></article>'+
+ '<article class="compatibility-card"><h4>대화할 때 기억하면 좋은 팁</h4><p>상대가 내 방식과 다르게 반응할 때 바로 판단하지 말고, “나는 이렇게 느꼈어. 너는 어땠어?”처럼 경험을 나눠 봐. 두 사람 모두의 필요를 확인하는 대화가 관계를 편안하게 만들어.</p></article>'+
+ '<article class="compatibility-card"><h4>궁합을 읽는 방법</h4><p>이 결과는 두 사람의 일간 오행과 일지 사이의 기본 관계를 살펴본 첫 리딩이야. 전체 원국의 합충형해, 십신, 대운까지 함께 봐야 더 세밀한 궁합을 이야기할 수 있어. 관계의 미래를 확정하는 점수는 제공하지 않아.</p></article></div>';
+}
+$('compatibilityForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const out=$('compatibilityResult');
+ if(!lastResult?.r){out.innerHTML='<div class="tip-card"><b>먼저 내 사주를 계산해 주세요.</b><p>내 사주 원국을 계산한 뒤 상대방 정보를 입력하면 두 사람의 기본 궁합을 볼 수 있어.</p></div>';return;}
+ const raw=$('partnerBirth').value;
+ if(!raw){out.textContent='상대방의 생년월일을 입력해 주세요.';return;}
+ const [year,month,day]=raw.split('-').map(Number);
+ const time=$('partnerHour').value;
+ const [hour,minute]=time?time.split(':').map(Number):[12,0];
+ const info={year,month,day,hour,minute,isLunar:$('partnerCalendar').value==='lunar',isLeapMonth:false,gender:'female',dayBoundary:'midnight'};
+ out.innerHTML='<div class="tip-card"><b>두 사람의 원국을 살펴보고 있어요.</b><p>잠시만 기다려 주세요.</p></div>';
+ try{
+  const calculateFourPillars=await getCalculator();
+  const other=calculateFourPillars(info);
+  out.innerHTML=compatibilityHTML(lastResult.r,other,$('partnerName').value.trim());
+ }catch(err){
+  console.error('궁합 계산 오류:',err);
+  out.innerHTML='<div class="tip-card"><b>궁합 계산을 완료하지 못했어요.</b><p>'+escapeHtml(err?.message||String(err))+' · 날짜와 양력·음력 선택을 확인해 주세요.</p></div>';
+ }
+});
 document.querySelectorAll('[data-premium]').forEach(btn=>btn.addEventListener('click',()=>{if(TEST_MODE)openPremium(btn.dataset.premium);else startPurchase(btn.dataset.premium);}));
 const timeControls=['birthPeriod','birthHour','birthMinute'];
 $('timeUnknown').addEventListener('change',()=>{timeControls.forEach(id=>$(id).disabled=$('timeUnknown').checked);});
