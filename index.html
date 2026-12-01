@@ -506,7 +506,7 @@ function stemArtSvg(stem){
  const cells={"갑":[0,0],"을":[1,0],"병":[2,0],"정":[3,0],"무":[4,0],"기":[0,1],"경":[1,1],"신":[2,1],"임":[3,1],"계":[4,1]};
  const [x,y]=cells[stem]||cells["갑"];
  const names={"갑":"고목 수호령","을":"꽃덩굴 요정","병":"태양 정령","정":"등불 불꽃령","무":"산맥 바위 정령","기":"버섯 흙 정령","경":"수정 수호령","신":"보석 나비 정령","임":"푸른 파도 정령","계":"이슬방울 정령"};
- return "<div class='stem-mascot-image' role='img' aria-label='"+stem+"일간 "+p.name+" "+names[stem]+"' style=\"background-image:url('/assets/ten-stems.jpg');background-position:"+((x/4)*100)+"% "+(y*100)+"%;\"></div>";
+ return "<div class='stem-mascot-image' role='img' aria-label='"+stem+"일간 "+p.name+" "+names[stem]+"' style=\"background-image:url('assets/ten-stems.jpg');background-position:"+((x/4)*100)+"% "+(y*100)+"%;\"></div>";
 }
 
 function renderCharacter(stem,branch){
