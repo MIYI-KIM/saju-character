@@ -277,8 +277,8 @@ function openPremium(type){
 }
 document.querySelectorAll('[data-premium]').forEach(btn=>btn.addEventListener('click',()=>{if(TEST_MODE)openPremium(btn.dataset.premium);else startPurchase(btn.dataset.premium);}));
 
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = "";
+const SUPABASE_URL = "https://ppogvbhyjwkxjqypamwh.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_NKod3tmCbZRA0FSJdC_lfQ_EidxoqzN";
 const PAYMENT_API_URL = "";
 let supabaseClient=null,currentUser=null;
 async function initAccount(){
