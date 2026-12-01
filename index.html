@@ -34,13 +34,13 @@
 @media(max-width:760px){.character-card{grid-template-columns:1fr}.mascot-stage{min-height:175px}.premium-grid{grid-template-columns:1fr}.premium-wide{grid-column:auto}}
 
 .premium{background:var(--navy);color:#fff1da}.premium .head h2{color:#fff1da}.premium .head p{color:#d2c7b8}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.plan{background:#fffaf1;color:var(--ink);border-radius:17px;padding:22px}.plan h3{font:21px Georgia,serif}.price{font-size:26px;font-weight:900}.plan ul{font-size:12px;line-height:2;color:#766d68;padding-left:18px}.plan .btn{width:100%;text-align:center}.unlock{background:#fff1d5;color:#60451e;border-radius:10px;padding:12px;font-size:12px;font-weight:800;text-align:center;margin-bottom:18px}
-.premium-result{display:none;margin-top:25px;background:#fffaf1;color:var(--ink);border-radius:18px;padding:24px}.premium-result h3{font:22px Georgia,serif;color:var(--navy)}.premium-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.premium-item{background:white;border:1px solid var(--line);border-radius:12px;padding:14px}.premium-item b{display:block;margin-bottom:7px}.premium-item p{font-size:12px;line-height:1.7;color:var(--muted)}
+.premium-result{display:none;margin-top:25px;background:#fffaf1;color:var(--ink);border-radius:18px;padding:24px}.premium-result h3{font:22px Georgia,serif;color:var(--navy)}.premium-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.premium-item{background:white;border:1px solid var(--line);border-radius:12px;padding:14px}.premium-item b{display:block;margin-bottom:7px}.premium-item p{font-size:12px;line-height:1.7;color:var(--muted)}.account-wrap{max-width:1080px;margin:0 auto;padding:42px 22px}.account-panel{background:#fffdf8;border:1px solid var(--line);border-radius:18px;padding:22px}.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.account-form input{width:100%;padding:11px;border:1px solid #e4d9c9;border-radius:9px;margin:6px 0 10px}.account-status{font-size:12px;line-height:1.7;color:#75695e;background:#f7f0e5;border-radius:10px;padding:11px;margin-top:12px}.account-actions{display:flex;gap:8px;flex-wrap:wrap}.account-actions button{border:0;border-radius:99px;padding:10px 16px;cursor:pointer}.shinsal-card{background:#fff;border:1px solid #eadfce;border-radius:12px;padding:14px}.shinsal-card h4{margin:0 0 6px;color:var(--navy)}.shinsal-card p{font-size:12px;line-height:1.75;color:#625a58}@media(max-width:760px){.account-grid{grid-template-columns:1fr}}
 footer{background:#11172b;color:#d6c8ad;text-align:center;padding:30px;font-size:12px;line-height:2}
 @media(max-width:760px){.hero-in,.split-in{grid-template-columns:1fr}.hero{text-align:center;padding:55px 18px}.hero h1{font-size:40px}.hero-art{font-size:100px}.grid10{grid-template-columns:repeat(2,1fr)}.person:last-child{grid-column:auto}.plans{grid-template-columns:1fr}.nav{gap:10px;font-size:11px}.top{flex-wrap:wrap}.test{margin-left:auto}.pillars{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-<header class="top"><a class="brand" href="#home">✿ 사주캐릭터<small>SAJU CHARACTER</small></a><nav class="nav"><a href="#characters">캐릭터</a><a href="#analysis">사주 분석</a><a href="#premium">프리미엄</a></nav><span class="test">TEST MODE · 전체 기능 공개</span></header>
+<header class="top"><a class="brand" href="#home">✿ 사주캐릭터<small>SAJU CHARACTER</small></a><nav class="nav"><a href="#characters">캐릭터</a><a href="#analysis">사주 분석</a><a href="#account">회원·마이페이지</a><a href="#premium">프리미엄</a></nav><span class="test">TEST MODE · 결제 테스트</span></header>
 <main>
 <section class="hero" id="home"><div class="hero-in"><div><div class="eyebrow">MY SAJU, MY CHARACTER</div><h1>사주가 만드는<br>나만의 작은 우주</h1><p>정확한 만세력 계산을 바탕으로 네 기둥을 확인하고,<br>나를 닮은 십천간 캐릭터를 만나보세요.</p><a class="btn" href="#analysis">내 사주 캐릭터 찾기 →</a></div><div class="hero-art">🌙🌳</div></div></section>
 <section class="section" id="characters"><div class="head"><div class="kicker">TEN HEAVENLY STEMS</div><h2>십천간 캐릭터 도감</h2><p>같은 오행 안에서도 양간과 음간의 성격과 상징은 달라요.</p></div><div class="grid10">
@@ -69,9 +69,10 @@ footer{background:#11172b;color:#d6c8ad;text-align:center;padding:30px;font-size
 <button class="btn" type="submit" style="width:100%;margin-top:14px">✦ 사주 원국 계산하기</button>
 </form><div class="section-note" id="calcStatus" role="status" aria-live="polite">생년월일과 시간을 입력한 뒤 계산 버튼을 눌러 주세요.</div><div class="result" id="result" aria-live="polite"><div class="kicker">YOUR SAJU STORY</div><h3 id="resultTitle">나의 사주 소개</h3><div id="character"></div><div id="elementInfo"></div><div class="simple-pillar-note"><b>내 사주를 더 깊이 알고 싶다면?</b><p>나를 이루는 네 기둥과 오행, 성향·재능·관계·재물·인생의 흐름을 프리미엄 리포트에서 자세히 살펴볼 수 있어.</p><a class="btn secondary" href="#premium">내 사주 자세히 보기 ↓</a></div></div></section>
 <aside class="panel"><div class="kicker">HOW IT WORKS</div><h2>계산과 해석은 분리해요</h2><p class="desc">사주 네 기둥과 십신·대운은 만세력 엔진이 계산하고, 캐릭터와 설명은 그 결과를 바탕으로 구성해요. AI가 임의로 간지를 만들어내지 않도록 설계합니다.</p><div class="unlock">TEST MODE · 무료 사용자도 프리미엄 메뉴 전체 이용 가능</div><h3>계산 기준</h3><ul class="desc"><li>연주: 입춘 절입 순간 기준</li><li>월주: 12절의 절입 시각 기준</li><li>일주: 60갑자 일진 계산</li><li>시주: 일간과 출생 시각 기준</li><li>음력: 윤달 포함 음양력 변환 지원</li><li>선택 사항: 진태양시 및 23시대 일자 기준</li></ul><p class="hint">엔진 출처: manseryeok 오픈소스 라이브러리. 실제 서비스 출시 전에는 한국천문연구원 자료 및 독립 만세력과 경계일 검증을 추가해야 해.</p></aside></div></div>
+<section class="account-wrap" id="account"><div class="account-panel"><div class="kicker">MY ACCOUNT</div><h2 style="color:var(--navy);margin:8px 0">회원가입 · 마이페이지</h2><p class="desc">회원 계정에 사주 정보와 구매한 리포트를 연결하는 영역이야. 현재는 연동 준비 단계이며, Supabase 프로젝트 정보를 설정하면 실제 이메일 회원가입과 로그인을 연결할 수 있어.</p><div class="account-grid"><form class="account-form" id="signupForm"><h3>회원가입</h3><label class="hint" for="signupEmail">이메일</label><input id="signupEmail" type="email" placeholder="이메일 주소" required><label class="hint" for="signupPassword">비밀번호 (6자 이상)</label><input id="signupPassword" type="password" minlength="6" placeholder="비밀번호" required><button class="btn" type="submit">이메일로 가입하기</button></form><form class="account-form" id="loginForm"><h3>로그인</h3><label class="hint" for="loginEmail">이메일</label><input id="loginEmail" type="email" placeholder="가입한 이메일" required><label class="hint" for="loginPassword">비밀번호</label><input id="loginPassword" type="password" placeholder="비밀번호" required><button class="btn secondary" type="submit">로그인</button></form></div><div class="account-actions" style="margin-top:15px"><button id="logoutButton" type="button">로그아웃</button><button id="saveBirthButton" type="button">내 사주 정보 저장</button></div><div class="account-status" id="accountStatus" role="status">Supabase 연동 설정 전이야. 실제 가입·로그인과 정보 저장은 설정을 마친 뒤 활성화돼.</div><div id="memberDashboard" class="account-status" hidden></div></div></section>
 <section class="premium section" id="premium"><div class="head"><div class="kicker">PREMIUM · TEST UNLOCKED</div><h2>프리미엄 기능 테스트</h2><p>현재는 테스트 모드라 결제 없이 모든 메뉴를 열 수 있어요. 실제 결제는 연결되어 있지 않습니다.</p></div><div class="unlock">🔓 전체 프리미엄 기능 잠금 해제 · 실제 결제 없음</div><div class="plans">
 <article class="plan"><div class="kicker">FULL SAJU</div><h3>나의 사주 깊이보기</h3><div class="price">테스트 무료</div><ul><li>사주 원국 네 기둥</li><li>십신·공망·오행 배치</li><li>십천간 캐릭터</li><li>성격·직업·재물·관계 해석 영역</li></ul><button class="btn" type="button" data-premium="full">기능 열기</button></article>
-<article class="plan"><div class="kicker">LUCK CYCLE</div><h3>대운 · 세운 리포트</h3><div class="price">테스트 무료</div><ul><li>대운 순행·역행과 시작 나이</li><li>대운 간지 목록</li><li>연운·월운 확장 영역</li><li>절기 기준 운세 데이터</li></ul><button class="btn" type="button" data-premium="luck">기능 열기</button></article>
+<article class="plan"><div class="kicker">2027 YEARLY</div><h3>2027년 신년운세</h3><div class="price">테스트 무료</div><ul><li>2027년 丁未년과 원국의 관계</li><li>일·재물·관계·생활 리듬 분석</li><li>절기 기준 12개월 흐름</li><li>좋은 시기와 주의할 시기</li></ul><button class="btn" type="button" disabled>분석 엔진 준비 중</button></article>
 <article class="plan"><div class="kicker">CHARACTER STUDIO</div><h3>캐릭터 상세 카드</h3><div class="price">테스트 무료</div><ul><li>갑목부터 계수까지 10종</li><li>오행별 색·상징·소품</li><li>일주 조합 캐릭터 확장</li><li>이미지 생성 연동 준비 영역</li></ul><button class="btn" type="button" data-premium="character">기능 열기</button></article>
 </div><div class="premium-result" id="premiumResult"><h3 id="premiumTitle">프리미엄 기능</h3><div class="premium-grid" id="premiumContent"><div class="premium-item"><b>계산 결과를 먼저 확인해 주세요.</b><p>사주 분석 화면에서 생년월일시를 입력하면 관련 데이터를 불러올 수 있습니다.</p></div></div><p class="hint">현재는 계산 결과 데이터와 화면 흐름을 테스트하는 단계야. AI 심층 해석, 월별 운세, PDF 저장, 회원별 분석 기록은 아직 별도 API·저장 기능 연결 전이야.</p></div></section>
 </main><footer>✿ 사주캐릭터 · SAJU CHARACTER<br>전통 명리학을 바탕으로 한 자기 이해용 참고 콘텐츠입니다. 중요한 의사결정을 대신하지 않습니다.<br>TEST MODE · 결제 비활성화</footer>
@@ -191,10 +192,29 @@ $('sajuForm').addEventListener('submit',async e=>{
   submitButton.textContent=originalButtonText;
  }
 });
+
+function calculateShinsal(r){
+ const b={year:r.year.earthlyBranch,month:r.month.earthlyBranch,day:r.day.earthlyBranch,hour:r.hour.earthlyBranch},s={day:r.day.heavenlyStem};
+ const rules=[
+ {name:'도화살',map:{신:'유',자:'유',진:'유',인:'묘',오:'묘',술:'묘',사:'오',유:'오',축:'오',해:'자',묘:'자',미:'자'},meaning:'표현력·매력·대중성과 연결해 해석하는 전통 상징이야.',positive:'표현, 예술 감각, 대인 관계에서 존재감을 발휘하는 방향',caution:'타인의 반응에 지나치게 흔들리거나 관계의 경계를 흐리지 않도록 살펴봐.'},
+ {name:'역마살',map:{신:'인',자:'인',진:'인',인:'신',오:'신',술:'신',사:'해',유:'해',축:'해',해:'사',묘:'사',미:'사'},meaning:'이동·변화·활동 반경의 확장과 관련해 읽는 전통 상징이야.',positive:'새로운 환경에 적응하고 경험을 넓히는 방향',caution:'변화를 서두르기보다 목적과 현실적인 준비를 함께 점검해.'},
+ {name:'화개살',map:{신:'진',자:'진',진:'진',인:'술',오:'술',술:'술',사:'축',유:'축',축:'축',해:'미',묘:'미',미:'미'},meaning:'사색·몰입·예술성·철학적 관심과 연결해 해석하는 전통 상징이야.',positive:'깊이 있는 탐구, 창작, 전문성을 쌓는 방향',caution:'혼자만의 세계에 오래 머물지 않도록 경험을 나누는 균형이 좋아.'}
+ ];
+ const found=[];
+ for(const rule of rules)for(const ref of ['year','day']){const target=rule.map[b[ref]];if(!target)continue;for(const pos of ['year','month','day','hour'])if(pos!==ref&&b[pos]===target)found.push({name:rule.name,position:pos,basis:(ref==='year'?'년지':'일지')+' '+b[ref]+' 기준 → '+target,meaning:rule.meaning,positive:rule.positive,caution:rule.caution});}
+ const noble={갑:['축','미'],무:['축','미'],경:['축','미'],을:['자','신'],기:['자','신'],병:['해','유'],정:['해','유'],임:['묘','사'],계:['묘','사'],신:['인','오']};
+ for(const pos of ['year','month','day','hour'])if((noble[s.day]||[]).includes(b[pos]))found.push({name:'천을귀인',position:pos,basis:'일간 '+s.day+' 기준 → '+noble[s.day].join('·'),meaning:'도움과 조력, 어려운 상황에서 해결의 실마리를 찾는 상징으로 해석해.',positive:'도움을 요청하고 협력 관계를 만드는 능력을 활용해.',caution:'귀인이 모든 문제를 대신 해결해 준다는 뜻은 아니며 실제 관계와 행동이 중요해.'});
+ const seen=new Set();return found.filter(x=>{const k=x.name+x.position+x.basis;if(seen.has(k))return false;seen.add(k);return true;});
+}
+function renderShinsal(r){
+ const items=calculateShinsal(r);if(!items.length)return '<p>현재 구현한 네 가지 기준에서 표시 조건에 맞는 신살이 확인되지 않았어. 모든 신살이 없다는 뜻은 아니야.</p>';
+ return '<div class="premium-grid">'+items.map(x=>'<article class="shinsal-card"><h4>'+escapeHtml(x.name)+' · '+({year:'년주',month:'월주',day:'일주',hour:'시주'}[x.position])+'</h4><p><b>계산 근거</b> · '+escapeHtml(x.basis)+'</p><p>'+escapeHtml(x.meaning)+'</p><p><b>긍정적 활용</b> · '+escapeHtml(x.positive)+'</p><p><b>살펴볼 점</b> · '+escapeHtml(x.caution)+'</p></article>').join('')+'</div>';
+}
+
 function openPremium(type){
  if(!TEST_MODE){alert('이 기능은 결제 후 이용할 수 있습니다.');return;}
  const r=lastResult?.r;
- const titles={full:'나의 사주 깊이보기',luck:'인생의 흐름 · 대운 리포트',character:'나만의 캐릭터 스튜디오'};
+ const titles={full:'나의 사주 깊이보기',luck:'대운 참고 정보',character:'나만의 캐릭터 스튜디오',year2027:'2027년 신년운세'};
  $('premiumTitle').textContent=titles[type];
  if(!r){
   $('premiumContent').innerHTML='<div class="premium-item premium-wide"><b>먼저 사주 원국을 계산해 주세요.</b><p>생년월일과 출생 시각을 입력하고 계산하면 실제 결과를 바탕으로 상세 리포트를 구성해 드려요.</p></div>';
@@ -223,14 +243,14 @@ function openPremium(type){
     '<div class="premium-chapter">PART 3 · 오행과 성향의 균형</div>'+
     '<div class="premium-item"><h4>⑥ 겉으로 드러난 오행 분포</h4><p>'+elementText+'</p>'+elementHtml+'</div>'+
     '<div class="premium-item"><h4>⑦ 오행을 해석할 때 주의할 점</h4><p>현재 그래프는 천간과 지지 여덟 글자만 단순 집계한 참고 자료야. 지장간, 계절의 힘, 통근과 생극 관계를 반영한 정밀한 오행 분석은 아니므로 숫자가 많다고 강하다거나 적다고 부족하다고 단정하지 않아.</p></div>'+
-    '<div class="premium-chapter">PART 4 · 생활 속에서 살펴보는 나의 모습</div>'+
-    '<div class="premium-item"><h4>⑧ 일과 재능</h4><p>'+p.work+'</p><p>일을 선택할 때는 직업 이름보다 어떤 환경에서 집중이 잘 되는지, 자율성·협업·속도·완성도 중 무엇이 중요한지 살펴봐.</p></div>'+
-    '<div class="premium-item"><h4>⑨ 돈과 소비 습관</h4><p>'+p.money+'</p><p>재물운을 단순히 돈이 들어오는지로만 보지 말고, 계획·소비·저축·위험 관리 등 실제 행동 습관과 함께 점검하는 것이 좋아.</p><p class="small-note">투자 수익이나 재산의 증감을 예언하는 내용은 아니야.</p></div>'+
-    '<div class="premium-item"><h4>⑩ 연애와 애정 관계</h4><p>'+p.love+'</p><p>내가 편안함을 느끼는 소통 방식과 상대에게 바라는 신뢰의 형태를 생각해 보는 참고 주제야.</p></div>'+
-    '<div class="premium-item"><h4>⑪ 가족·친구·사회적 관계</h4><p>'+p.core+' 관계에서는 '+p.strength+'를 장점으로 활용하고, '+p.caution+'라는 점을 함께 살펴봐.</p></div>'+
-    '<div class="premium-item"><h4>⑫ 스트레스와 회복 방식</h4><p>'+p.rest+'</p><p>나에게 맞는 회복 루틴을 찾고, 피로가 쌓이기 전에 쉬는 시간을 일정에 넣어 보자.</p></div>'+
-    '<div class="premium-item"><h4>⑬ 성장 전략과 실천 과제</h4><ul class="detail-list"><li>강점 '+p.strength+'을 활용할 수 있는 일을 한 가지 정하기</li><li>주의점 '+p.caution+'을 줄이기 위한 작은 행동을 정하기</li><li>일주일에 한 번 나의 에너지와 관계, 소비 습관을 돌아보기</li><li>사주 해석보다 실제 경험과 선택의 결과를 우선해 조정하기</li></ul></div>'+
-    '<div class="premium-item"><h4>⑭ 공망 참고 정보</h4><p>'+(r.voidBranches||[]).map(x=>escapeHtml(x)+'공망').join(' · ')+'</p><p class="small-note">공망은 전통 명리에서 참고하는 보조 개념이야. 단독으로 나쁜 운이나 결핍을 뜻한다고 해석하지 않아.</p></div>';
+    '<div class="premium-chapter">PART 4 · 신살과 전통적 살풀이 해석</div><div class="premium-item premium-wide"><h4>⑧ 내 사주에 실제로 나타나는 신살</h4>'+renderShinsal(r)+'<p class="small-note">일부 널리 쓰이는 신살 기준을 명시해 계산한 참고 해석이야. 신살의 적용 범위와 기준은 학파마다 다를 수 있고, 한 가지 신살만으로 길흉이나 운명을 단정하지 않아.</p></div><div class="premium-item premium-wide"><h4>⑨ 살풀이란 무엇인가?</h4><p>여기서 살풀이는 의식이나 부적, 액막이로 운명을 바꾼다는 뜻이 아니야. 신살의 상징을 확인하고, 그 의미가 삶에서 어떤 성향이나 고민으로 나타날 수 있는지 이해하기 쉽게 풀어 설명하는 과정이야.</p><p>전통적 상징은 참고로 소개하되, 실제 생활에서는 관계의 경계 세우기, 선택의 기준 정리, 휴식과 준비처럼 스스로 실행할 수 있는 방향으로 연결해 볼 거야.</p></div><div class="premium-chapter">PART 5 · 생활 속에서 살펴보는 나의 모습</div>'+
+    '<div class="premium-item"><h4>⑩ 일과 재능</h4><p>'+p.work+'</p><p>일을 선택할 때는 직업 이름보다 어떤 환경에서 집중이 잘 되는지, 자율성·협업·속도·완성도 중 무엇이 중요한지 살펴봐.</p></div>'+
+    '<div class="premium-item"><h4>⑪ 돈과 소비 습관</h4><p>'+p.money+'</p><p>재물운을 단순히 돈이 들어오는지로만 보지 말고, 계획·소비·저축·위험 관리 등 실제 행동 습관과 함께 점검하는 것이 좋아.</p><p class="small-note">투자 수익이나 재산의 증감을 예언하는 내용은 아니야.</p></div>'+
+    '<div class="premium-item"><h4>⑫ 연애와 애정 관계</h4><p>'+p.love+'</p><p>내가 편안함을 느끼는 소통 방식과 상대에게 바라는 신뢰의 형태를 생각해 보는 참고 주제야.</p></div>'+
+    '<div class="premium-item"><h4>⑬ 가족·친구·사회적 관계</h4><p>'+p.core+' 관계에서는 '+p.strength+'를 장점으로 활용하고, '+p.caution+'라는 점을 함께 살펴봐.</p></div>'+
+    '<div class="premium-item"><h4>⑭ 스트레스와 회복 방식</h4><p>'+p.rest+'</p><p>나에게 맞는 회복 루틴을 찾고, 피로가 쌓이기 전에 쉬는 시간을 일정에 넣어 보자.</p></div>'+
+    '<div class="premium-item"><h4>⑮ 성장 전략과 실천 과제</h4><ul class="detail-list"><li>강점 '+p.strength+'을 활용할 수 있는 일을 한 가지 정하기</li><li>주의점 '+p.caution+'을 줄이기 위한 작은 행동을 정하기</li><li>일주일에 한 번 나의 에너지와 관계, 소비 습관을 돌아보기</li><li>사주 해석보다 실제 경험과 선택의 결과를 우선해 조정하기</li></ul></div>'+
+    '<div class="premium-item"><h4>⑯ 공망 참고 정보</h4><p>'+(r.voidBranches||[]).map(x=>escapeHtml(x)+'공망').join(' · ')+'</p><p class="small-note">공망은 전통 명리에서 참고하는 보조 개념이야. 단독으로 나쁜 운이나 결핍을 뜻한다고 해석하지 않아.</p></div>';
   }else if(type==='luck'){
    const luck=r.luckPillars;
    $('premiumContent').innerHTML=
@@ -256,5 +276,22 @@ function openPremium(type){
  $('premiumResult').scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.querySelectorAll('[data-premium]').forEach(btn=>btn.addEventListener('click',()=>openPremium(btn.dataset.premium)));
+
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+const PAYMENT_API_URL = "";
+let supabaseClient=null,currentUser=null;
+async function initAccount(){
+ if(!SUPABASE_URL||!SUPABASE_ANON_KEY){$('accountStatus').textContent='회원 화면은 준비됐어. 실제 계정 생성·로그인·저장 기능을 켜려면 Supabase 프로젝트 URL과 공개 anon key 설정이 필요해. 현재는 입력한 계정 정보가 저장되지 않아.';return;}
+ try{const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');supabaseClient=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const {data:{session}}=await supabaseClient.auth.getSession();currentUser=session?.user||null;updateMemberView();supabaseClient.auth.onAuthStateChange((_e,session)=>{currentUser=session?.user||null;updateMemberView();});}catch(err){$('accountStatus').textContent='회원 시스템 연결 오류: '+err.message;}
+}
+function updateMemberView(){$('memberDashboard').hidden=!currentUser;$('memberDashboard').textContent=currentUser?'로그인됨: '+currentUser.email+' · 내 사주 정보를 계정에 저장할 수 있어.':'';$('accountStatus').textContent=currentUser?'로그인 상태야. 사주 계산 후 “내 사주 정보 저장”을 눌러 줘.':'로그인하거나 회원가입해 주세요.';}
+$('signupForm').addEventListener('submit',async e=>{e.preventDefault();if(!supabaseClient){$('accountStatus').textContent='Supabase 설정 전이야. 프로젝트 URL과 anon key 연결 후 실제 가입을 활성화할 수 있어.';return;}const {data,error}=await supabaseClient.auth.signUp({email:$('signupEmail').value,password:$('signupPassword').value});$('accountStatus').textContent=error?'가입 오류: '+error.message:(data.session?'가입 및 로그인 완료':'가입 요청 완료. 이메일 인증 안내를 확인해 주세요.');});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!supabaseClient){$('accountStatus').textContent='Supabase 설정 전이야. 프로젝트 URL과 anon key 연결 후 로그인할 수 있어.';return;}const {error}=await supabaseClient.auth.signInWithPassword({email:$('loginEmail').value,password:$('loginPassword').value});$('accountStatus').textContent=error?'로그인 오류: '+error.message:'로그인 요청 완료.';});
+$('logoutButton').addEventListener('click',async()=>{if(supabaseClient)await supabaseClient.auth.signOut();});
+$('saveBirthButton').addEventListener('click',async()=>{if(!currentUser||!supabaseClient){$('accountStatus').textContent='사주 정보를 저장하려면 Supabase 회원가입·로그인이 먼저 연결되어야 해.';return;}if(!lastResult){$('accountStatus').textContent='먼저 사주 원국을 계산해 주세요.';return;}const payload={user_id:currentUser.id,nickname:$('nickname').value.trim(),birth_input:$('birth').value,birth_time:$('birthTime').value,calendar:$('calendar').value,gender:$('gender').value,chart:lastResult.obj,updated_at:new Date().toISOString()};const {error}=await supabaseClient.from('saju_profiles').upsert(payload,{onConflict:'user_id'});$('accountStatus').textContent=error?'저장 오류: '+error.message:'내 사주 정보가 계정에 저장됐어.';});
+async function startPurchase(productCode){if(TEST_MODE){alert('테스트 모드: 실제 결제 없이 기능을 확인합니다.');return;}if(!currentUser){alert('구매 전 로그인이 필요합니다.');return;}if(!PAYMENT_API_URL){alert('결제 서버 주소가 아직 설정되지 않았습니다.');return;}const session=(await supabaseClient.auth.getSession()).data.session;const response=await fetch(PAYMENT_API_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token},body:JSON.stringify({productCode})});if(!response.ok){alert('결제 요청에 실패했습니다.');return;}const data=await response.json();if(data.checkoutUrl)location.href=data.checkoutUrl;}
+initAccount();
+
 </script>
 </body></html>
