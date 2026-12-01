@@ -344,7 +344,7 @@ footer{background:#11172b;color:#d6c8ad;text-align:center;padding:30px;font-size
   <form id="compatibilityForm" class="compatibility-form">
    <div class="field"><label for="partnerName">상대방 호칭 (선택)</label><input id="partnerName" placeholder="예: 연인, 배우자, 친구"></div>
    <div class="field"><label for="partnerBirth">상대방 생년월일 (양력)</label><input id="partnerBirth" type="date" required></div>
-   <div class="row2"><div class="field"><label for="partnerHour">태어난 시간 (선택)</label><input id="partnerHour" type="time"></div><div class="field"><label for="partnerCalendar">달력</label><select id="partnerCalendar"><option value="solar">양력</option><option value="lunar">음력</option></select></div></div>
+   <div class="row2"><div class="field"><label for="partnerHour">태어난 시간 (선택)</label><input id="partnerHour" type="time"></div><div class="field"><label for="partnerCalendar">달력</label><select id="partnerCalendar"><option value="solar">양력</option><option value="lunar">음력</option></select><label class="check"><input type="checkbox" id="partnerLeapMonth" disabled> 음력 윤달</label></div></div>
    <button class="btn" type="submit">우리의 궁합 살펴보기 ✦</button>
    <p class="hint">상대방의 출생 시간을 모르면 비워 두어도 돼요. 음력 생일이라면 음력을 선택해 주세요. 윤달 여부는 별도로 확인이 필요해요.</p>
   </form>
@@ -819,6 +819,7 @@ function compatibilityHTML(own,other,label){
  '<article class="compatibility-card"><h4>대화할 때 기억하면 좋은 팁</h4><p>상대가 내 방식과 다르게 반응할 때 바로 판단하지 말고, “나는 이렇게 느꼈어. 너는 어땠어?”처럼 경험을 나눠 봐. 두 사람 모두의 필요를 확인하는 대화가 관계를 편안하게 만들어.</p></article>'+
  '<article class="compatibility-card"><h4>궁합을 읽는 방법</h4><p>이 결과는 두 사람의 일간 오행과 일지 사이의 기본 관계를 살펴본 첫 리딩이야. 전체 원국의 합충형해, 십신, 대운까지 함께 봐야 더 세밀한 궁합을 이야기할 수 있어. 관계의 미래를 확정하는 점수는 제공하지 않아.</p></article></div>';
 }
+$('partnerCalendar').addEventListener('change',()=>{$('partnerLeapMonth').disabled=$('partnerCalendar').value!=='lunar';if($('partnerCalendar').value!=='lunar')$('partnerLeapMonth').checked=false;});
 $('compatibilityForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const out=$('compatibilityResult');
@@ -828,7 +829,8 @@ $('compatibilityForm').addEventListener('submit',async e=>{
  const [year,month,day]=raw.split('-').map(Number);
  const time=$('partnerHour').value;
  const [hour,minute]=time?time.split(':').map(Number):[12,0];
- const info={year,month,day,hour,minute,isLunar:$('partnerCalendar').value==='lunar',isLeapMonth:false,gender:'female',dayBoundary:'midnight'};
+ const isLunar=$('partnerCalendar').value==='lunar';
+ const info={year,month,day,hour,minute,isLunar,isLeapMonth:isLunar&&$('partnerLeapMonth').checked,gender:'female',dayBoundary:'midnight'};
  out.innerHTML='<div class="tip-card"><b>두 사람의 원국을 살펴보고 있어요.</b><p>잠시만 기다려 주세요.</p></div>';
  try{
   const calculateFourPillars=await getCalculator();
